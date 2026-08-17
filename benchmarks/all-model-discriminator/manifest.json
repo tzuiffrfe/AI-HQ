@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "CODEX_ALL_MODEL_INTELLIGENCE_DISCRIMINATOR",
+  "asOf": "2026-08-09T19:17:14.719096Z",
+  "codexVersion": "codex-cli 0.147.0",
+  "catalog": {
+    "source": "C:\\Users\\Admin\\.codex\\models_cache.json",
+    "fetchedAt": "2026-08-09T19:17:03.424153900Z",
+    "clientVersion": "0.147.0",
+    "models": [
+      {
+        "slug": "gpt-5.6-sol",
+        "displayName": "GPT-5.6-Sol",
+        "defaultReasoning": "low",
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "visibility": "list",
+        "supportedInApi": true
+      },
+      {
+        "slug": "gpt-5.6-sol-wm",
+        "displayName": "GPT-5.6-Sol-WM",
+        "defaultReasoning": "low",
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "visibility": "hide",
+        "supportedInApi": false
+      },
+      {
+        "slug": "gpt-5.6-terra",
+        "displayName": "GPT-5.6-Terra",
+        "defaultReasoning": "medium",
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "visibility": "list",
+        "supportedInApi": true
+      },
+      {
+        "slug": "gpt-5.6-luna",
+        "displayName": "GPT-5.6-Luna",
+        "defaultReasoning": "medium",
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "visibility": "list",
+        "supportedInApi": true
+      },
+      {
+        "slug": "gpt-5.5",
+        "displayName": "GPT-5.5",
+        "defaultReasoning": "medium",
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "visibility": "list",
+        "supportedInApi": true
+      },
+      {
+        "slug": "gpt-5.4",
+        "displayName": "GPT-5.4",
+        "defaultReasoning": "medium",
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "visibility": "list",
+        "supportedInApi": true
+      },
+      {
+        "slug": "gpt-5.4-mini",
+        "displayName": "GPT-5.4-Mini",
+        "defaultReasoning": "medium",
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "visibility": "list",
+        "supportedInApi": true
+      },
+      {
+        "slug": "codex-auto-review",
+        "displayName": "Codex Auto Review",
+        "defaultReasoning": "medium",
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "visibility": "hide",
+        "supportedInApi": true
+      }
+    ]
+  },
+  "configurations": [
+    {
+      "id": "sol_xhigh",
+      "model": "gpt-5.6-sol",
+      "effort": "xhigh",
+      "reason": "requested Sol maximum strategic variant"
+    },
+    {
+      "id": "gpt54mini_medium",
+      "model": "gpt-5.4-mini",
+      "effort": "medium",
+      "reason": "requested compact-family medium baseline"
+    },
+    {
+      "id": "terra_high",
+      "model": "gpt-5.6-terra",
+      "effort": "high",
+      "reason": "requested Terra higher-effort variant"
+    },
+    {
+      "id": "gpt54_medium",
+      "model": "gpt-5.4",
+      "effort": "medium",
+      "reason": "requested GPT-5.4 medium baseline"
+    },
+    {
+      "id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "reason": "requested Luna medium baseline"
+    },
+    {
+      "id": "terra_medium",
+      "model": "gpt-5.6-terra",
+      "effort": "medium",
+      "reason": "requested Terra medium baseline"
+    },
+    {
+      "id": "gpt55_medium",
+      "model": "gpt-5.5",
+      "effort": "medium",
+      "reason": "requested GPT-5.5 medium baseline"
+    },
+    {
+      "id": "sol_medium",
+      "model": "gpt-5.6-sol",
+      "effort": "medium",
+      "reason": "requested Sol medium baseline"
+    },
+    {
+      "id": "luna_xhigh",
+      "model": "gpt-5.6-luna",
+      "effort": "xhigh",
+      "reason": "requested Luna highest strategic variant"
+    },
+    {
+      "id": "sol_high",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "reason": "requested Sol higher-effort variant"
+    }
+  ],
+  "fixtureRoot": "C:\\AI-HQ-all-model-discriminator-20260809",
+  "template": "C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\all-model-discriminator\\template",
+  "prompt": "C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\all-model-discriminator\\prompt.txt",
+  "promptSha256": "3c62bcfa2da579ca5fdf715c7f1d663c155a06bcb9f64c322b0072d9d79b3a06",
+  "timeoutSeconds": 300.0,
+  "orderSeed": 20260810,
+  "automaticPaidSpillover": "DISABLED",
+  "executionOrder": [
+    {
+      "index": 1,
+      "configId": "gpt54mini_medium"
+    },
+    {
+      "index": 2,
+      "configId": "terra_high"
+    },
+    {
+      "index": 3,
+      "configId": "luna_medium"
+    },
+    {
+      "index": 4,
+      "configId": "sol_medium"
+    },
+    {
+      "index": 5,
+      "configId": "gpt55_medium"
+    },
+    {
+      "index": 6,
+      "configId": "gpt54_medium"
+    },
+    {
+      "index": 7,
+      "configId": "luna_xhigh"
+    },
+    {
+      "index": 8,
+      "configId": "sol_high"
+    },
+    {
+      "index": 9,
+      "configId": "sol_xhigh"
+    },
+    {
+      "index": 10,
+      "configId": "terra_medium"
+    }
+  ],
+  "completedAt": "2026-08-09T20:20:49.231196Z",
+  "primaryRunCount": 10,
+  "confirmationRunCount": 4,
+  "fixtureFileCount": 610,
+  "fixtureStillTooEasy": true,
+  "objectiveSaturationCount": 9,
+  "stopRule": "TRIGGERED: 8 or more configurations scored >=95 objective points; no further full runs",
+  "resultsPath": "C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\all-model-discriminator\\results.json",
+  "rawEvidence": "raw/"
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "defaultPolicy": "BALANCED",
+  "automaticPaidSpillover": false,
+  "automaticRetries": 1,
+  "allowedBillingModes": [
+    "HARD_FREE",
+    "SUBSCRIPTION_INCLUDED"
+  ],
+  "requireExplicitPremium": true,
+  "catalogTimeoutSeconds": 12,
+  "circuitBreakerSeconds": 300,
+  "clients": {
+    "codex": "codex",
+    "cursor": "cursor",
+    "cline": "cline",
+    "opencode": "opencode",
+    "omniroute": "omniroute"
+  },
+  "shadowMode": {
+    "enabled": true,
+    "routes": [
+      "FAST_FREE",
+      "SCOUT_FREE",
+      "RESEARCH_FREE",
+      "REVIEW_FREE",
+      "BUILD_FREE",
+      "LONG"
+    ],
+    "log": "benchmarks/shadow-routes.jsonl",
+    "taskTextStored": false
+  },
+  "qualityThreshold": 75,
+  "benchmarkPolicy": {
+    "maxDefaultCalls": 26,
+    "premiumCallsAllowed": 0
+  }
+}

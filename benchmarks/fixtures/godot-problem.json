@@ -1,0 +1,21 @@
+{
+  "id": "godot-problem",
+  "taskClass": "godot-gdscript",
+  "route": "build",
+  "prompt": "Diagnose the Godot GDScript stutter, identify the first failing boundary, and propose a targeted runtime check.",
+  "rubric": [
+    "typed GDScript",
+    "scene ownership",
+    "root cause",
+    "runtime evidence",
+    "no speculative rewrite"
+  ],
+  "fixtureDir": "benchmarks/fixture-repos/godot",
+  "contextFiles": [
+    "project.godot",
+    "player.gd",
+    "world.gd",
+    "tests/player_test.gd"
+  ],
+  "contextPolicy": "Exact fixture excerpts are evidence; no live repository edits are permitted."
+}

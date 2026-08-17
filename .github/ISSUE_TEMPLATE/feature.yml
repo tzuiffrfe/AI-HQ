@@ -1,0 +1,25 @@
+name: Feature
+description: Skill, provider, routing, or terminal command
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Prefer an extension point (skill YAML, catalog row, CLI command) over a rewrite.
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: How does this fit AI HQ?
+      description: Coach layer, routing, skills, privacy, benchmarks, etc.
+    validations:
+      required: true

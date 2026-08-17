@@ -1,0 +1,23 @@
+{
+  "asOf": "2026-08-09",
+  "rows": [
+    {
+      "player": "Example Player",
+      "from": "Club A",
+      "to": "Club B",
+      "effectiveDate": "2026-07-01",
+      "sourceId": "club-official",
+      "status": "announced"
+    }
+  ],
+  "schema": {
+    "required": [
+      "player",
+      "from",
+      "to",
+      "effectiveDate",
+      "sourceId",
+      "status"
+    ]
+  }
+}

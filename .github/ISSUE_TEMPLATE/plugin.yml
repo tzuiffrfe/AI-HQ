@@ -1,0 +1,31 @@
+name: Plugin
+description: New local extension under extensions/
+title: "[plugin] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: plugin_id
+    attributes:
+      label: Plugin id
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+    validations:
+      required: true
+  - type: checkboxes
+    id: permissions
+    attributes:
+      label: Required permissions
+      options:
+        - label: filesystem
+        - label: network
+        - label: shell
+        - label: credentials
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety notes
+      description: What must never run without user confirmation?

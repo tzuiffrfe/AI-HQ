@@ -1,0 +1,41 @@
+{
+  "id": "multifile-implementation",
+  "taskClass": "multi-file-implementation",
+  "route": "build",
+  "prompt": "Implement the contained feature across the existing service, adapter, and tests without introducing a new framework.",
+  "rubric": [
+    "existing architecture",
+    "complete behavior",
+    "tests",
+    "minimum change",
+    "build passes"
+  ],
+  "fixtureDir": "benchmarks/fixture-repos/feature",
+  "contextFiles": [
+    "package.json",
+    "src\\adapters\\memoryFeatureAdapter.ts",
+    "src\\audit\\audit.ts",
+    "src\\audit\\types.ts",
+    "src\\config\\defaults.ts",
+    "src\\config\\parseConfig.ts",
+    "src\\domain\\featureFlag.ts",
+    "src\\domain\\renderFlag.ts",
+    "src\\ports\\featureAdapter.ts",
+    "src\\routes\\route.ts",
+    "src\\services\\featureName.ts",
+    "src\\services\\getFlag.ts",
+    "src\\ui\\buttonLabel.ts",
+    "src\\ui\\className.ts",
+    "src\\ui\\statusLabel.ts",
+    "src\\useCases\\dashboardVisible.ts",
+    "src\\validation\\validateName.ts",
+    "src\\validation\\validateValue.ts",
+    "src\\version.ts",
+    "tests\\adapter.test.ts",
+    "tests\\featureFlag.test.ts",
+    "tests\\featureName.test.ts",
+    "tests\\renderFlag.test.ts",
+    "tests\\statusLabel.test.ts"
+  ],
+  "contextPolicy": "Exact fixture excerpts are evidence; no live repository edits are permitted."
+}

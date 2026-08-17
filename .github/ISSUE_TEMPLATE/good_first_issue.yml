@@ -1,0 +1,31 @@
+name: Good first issue
+description: A bounded first contribution (skill YAML, docs, or CLI copy)
+title: "[good first issue] "
+labels: ["good first issue"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: Keep this small enough for a first PR. Prefer a YAML skill, a playbook rule, or a CLI string.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Likely files
+      value: |
+        config/skills/
+        aihq/cli.py
+        tests/
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - python -m unittest discover -s tests -q
+        - python -m aihq --help
+    validations:
+      required: true

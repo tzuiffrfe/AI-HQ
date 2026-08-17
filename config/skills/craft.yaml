@@ -1,0 +1,199 @@
+version: "5.0"
+skills:
+  - id: refactoring
+    purpose: Restructure without changing behavior
+    when_to_use:
+      - refactoring
+    trigger_tokens:
+      - refactor
+      - extract helper
+    prompt_policy: Preserve behavior. Change one seam. Do not restyle unrelated files.
+    validation: tests still named
+    fallback: list the duplication first
+    cost_profile: cheap_to_strong
+    context_policy: changed_files
+    escalation_policy: tests_fail
+  - id: documentation
+    purpose: Document the current system, not a rewrite
+    when_to_use:
+      - documentation
+    trigger_tokens:
+      - write docs
+      - update the readme
+    prompt_policy: Describe what exists. Do not invent APIs or commands.
+    validation: commands match the repo
+    fallback: list files to document
+    cost_profile: cheap
+  - id: performance
+    purpose: Measure before optimizing
+    when_to_use:
+      - performance
+    trigger_tokens:
+      - slow
+      - hotspot
+      - profile this
+    prompt_policy: Name a measurement. Do not rewrite for speed without evidence.
+    validation: bottleneck named
+    fallback: suggest a profiler command
+    cost_profile: cheap_to_strong
+  - id: migration
+    purpose: Move one boundary at a time
+    when_to_use:
+      - migration
+    trigger_tokens:
+      - migrate
+      - upgrade from
+    prompt_policy: Keep a rollback. Do not mix a rewrite with a version bump.
+    validation: rollback named
+    fallback: inventory of moving parts
+    cost_profile: strong
+  - id: socratic-tutor
+    purpose: Ask before answering when the user wants to learn
+    when_to_use:
+      - learning
+    trigger_tokens:
+      - quiz me
+      - socratic
+      - don't just tell me
+    prompt_policy: One question, then wait. Correct misconceptions after the attempt.
+    validation: question present
+    fallback: short explanation plus one exercise
+    cost_profile: cheap
+  - id: practice
+    purpose: Give a small exercise the user can actually do
+    when_to_use:
+      - learning
+      - explanation
+    trigger_tokens:
+      - practice
+      - exercise
+      - drill
+    prompt_policy: One exercise, acceptance check, then review. Do not dump a course.
+    validation: exercise plus check
+    fallback: one prompt
+    cost_profile: cheap
+  - id: product-ideation
+    purpose: Distinct product options with a cheap kill-test
+    when_to_use:
+      - brainstorm
+      - creative
+    trigger_tokens:
+      - product idea
+      - monetization
+      - positioning
+    prompt_policy: Distinct options. Name the cheapest test that would kill a weak one.
+    validation: options plus kill-test
+    fallback: three labeled options
+    cost_profile: cheap
+  - id: ui-ux
+    purpose: Interface changes that preserve existing behavior
+    when_to_use:
+      - creative
+    trigger_tokens:
+      - ui
+      - ux
+      - layout
+      - accessibility
+    prompt_policy: Change hierarchy, spacing, and copy before inventing a new design system.
+    validation: one next visual change
+    fallback: audit questions
+    cost_profile: cheap
+  - id: storytelling
+    purpose: Narrative that stays on the requested scope
+    when_to_use:
+      - creative
+    trigger_tokens:
+      - story
+      - narrative
+      - worldbuilding
+    prompt_policy: Stay in the requested world. Do not pad with lore dumps.
+    validation: scene or beat list
+    fallback: three beat outline
+    cost_profile: cheap
+  - id: feasibility
+    purpose: Hardware and strange-project feasibility with stated assumptions
+    when_to_use:
+      - hardware
+      - electronics
+      - robotics
+      - planning
+    trigger_tokens:
+      - feasible
+      - parts list
+      - prototype
+    prompt_policy: Separate calculation, sourced facts, and guesses. Flag safety-critical claims as unverified without a source.
+    validation: assumptions listed
+    fallback: first-principles sketch marked unverified
+    cost_profile: strong
+  - id: builder-pipeline
+    purpose: Idea to next playable or shippable step
+    when_to_use:
+      - planning
+      - coding
+      - architecture
+    trigger_tokens:
+      - help me make
+      - build this
+      - implement this feature
+    prompt_policy: Feasibility, architecture, plan, implementation, tests, review. Stop when the asked slice is done.
+    validation: next step named
+    fallback: smallest irreversible-risk check
+    cost_profile: cheap_to_strong
+    output_strategy: next_step
+  - id: deterministic-substitution
+    purpose: Use a local tool instead of a model when the job is mechanical
+    when_to_use:
+      - calculation
+      - transformation
+      - lookup
+      - trivial
+    prompt_policy: Arithmetic, search, git, formatters, and parsers beat a model. Do not call AI for those.
+    validation: tool named
+    fallback: offline tool
+    cost_profile: none
+  - id: caching
+    purpose: Reuse stable project knowledge
+    when_to_use:
+      - coding
+      - architecture
+      - research
+    prompt_policy: Reuse project profile, research cache, and prior answers. Do not re-read the whole repository.
+    validation: cache mentioned when reused
+    fallback: rebuild the missing slice only
+    cost_profile: none
+  - id: batching
+    purpose: Batch repetitive work instead of spawning agents
+    when_to_use:
+      - coding
+      - agentic_execution
+    prompt_policy: One agent unless independent workstreams are named. Batch similar edits.
+    validation: agent count justified
+    fallback: single agent
+    cost_profile: cheap
+  - id: citation-audit
+    purpose: Check that claims have sources
+    when_to_use:
+      - research
+      - deep_research
+      - comparison
+    trigger_tokens:
+      - citations
+      - sources
+      - fact check
+    prompt_policy: Track claim, source, date, confidence. Flag unsupported claims. Do not invent citations.
+    validation: unverified marker when live sources are missing
+    fallback: first-principles marked unverified
+    cost_profile: cheap
+  - id: contradiction-check
+    purpose: Surface conflicting evidence before a premium synthesis
+    when_to_use:
+      - research
+      - deep_research
+      - comparison
+    trigger_tokens:
+      - contradiction
+      - conflicting sources
+    prompt_policy: Extract cheaply. Spend premium reasoning only on conflicts.
+    validation: conflicts listed or none found
+    fallback: list unresolved questions
+    cost_profile: cheap_to_strong

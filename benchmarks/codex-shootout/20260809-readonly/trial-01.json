@@ -1,0 +1,19 @@
+{
+  "trial": 1,
+  "label": "LUNA_MAX",
+  "model": "gpt-5.6-luna",
+  "reasoningEffort": "xhigh",
+  "task": "COMPLEX_DEBUG",
+  "fixture": "promotion",
+  "status": "TIMEOUT",
+  "success": false,
+  "latencyMs": 120169.0,
+  "usage": {},
+  "toolCalls": 0,
+  "failedToolCalls": 0,
+  "changedFiles": [],
+  "finalMessage": "",
+  "error": "TIMEOUT",
+  "eventsObserved": 0,
+  "workdir": "benchmarks\\codex-shootout\\20260809-readonly\\01-luna_max-complex_debug"
+}

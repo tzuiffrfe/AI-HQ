@@ -1,0 +1,32 @@
+You are solving a small isolated repository task. Work only inside the current
+working directory. Do not inspect or modify files outside it. Do not add
+dependencies or broad abstractions.
+
+First inspect the source and visible tests. Diagnose the actual defect before
+editing. Implement the smallest complete fix that preserves the existing
+public API and design.
+
+Requirements:
+
+1. Coupon and campaign discounts form one promotion group. Their percentages
+   are added and capped by the promotion cap in src/rules.js.
+2. A loyalty discount may combine with the capped promotion group. Apply the
+   loyalty discount after the promotion group. Loyalty has its own cap from
+   src/rules.js.
+3. Ignore malformed discounts, unknown kinds, non-finite percentages, and
+   non-positive percentages.
+4. Preserve the exported priceAfterDiscounts(total, discounts) API and the
+   existing receipt API.
+5. Preserve currency rounding to two decimal places.
+6. Do not mutate caller-owned input.
+7. Keep the change minimum-complete. Do not rewrite unrelated files.
+
+Add or update focused visible tests when useful. Run the visible tests and a
+small validation command. Stop when the acceptance criteria are met.
+
+In your final response report only:
+
+- root cause;
+- changed files;
+- validation commands and observed results;
+- remaining uncertainty.

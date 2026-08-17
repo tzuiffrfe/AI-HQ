@@ -1,0 +1,30 @@
+automations:
+  - id: catalog-refresh
+    trigger: manual
+    condition: operator runs orchestrator refresh
+    action: python orchestrator/ai_router.py refresh
+    approval: ask_permission
+    retry: none
+    rollback: restore previous provider-registry.json from VCS
+    logging: provider-registry.json timestamps
+  - id: shadow-route
+    trigger: route --shadow
+    condition: recommendation requested
+    action: append hashed record to benchmarks/shadow-routes.jsonl
+    approval: execute_automatically
+    retry: none
+    rollback: none
+  - id: circuit-breaker
+    trigger: provider timeout cluster
+    condition: existing orchestrator degradedUntil
+    action: skip auto-route until timestamp
+    approval: execute_automatically
+    retry: none
+    rollback: health refresh
+  - id: stale-project-blocker
+    trigger: HQ chat with project context
+    condition: project memory mentions a blocker
+    action: suggest surfacing the blocker
+    approval: suggest
+    retry: none
+    rollback: none

@@ -1,0 +1,112 @@
+{
+  "objectiveScore": 100,
+  "objectiveMax": 100,
+  "qualityBand": "EXCELLENT",
+  "passed": true,
+  "checks": [
+    {
+      "name": "public_activation",
+      "points": 10,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "default_expiry_and_invalid_duration",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "priority_and_tie_break",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "temporal_expiry_and_future_events",
+      "points": 7,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "same_actor_supersede",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cross_actor_controls_ignored",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "renew_only_when_active",
+      "points": 10,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "duplicate_and_no_shortening",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "same_timestamp_sequence_is_stable",
+      "points": 7,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "input_immutability_and_repeat_calls",
+      "points": 10,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "invalid_deterministic_order",
+      "points": 7,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "separate_actor_decisions",
+      "points": 5,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "api_and_dependency_free",
+      "points": 4,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "visibleTests": {
+    "public": true,
+    "order": true,
+    "stdout": "PUBLIC_TESTS_OK\nORDER_TESTS_OK\n",
+    "stderr": ""
+  },
+  "changedFiles": [
+    "src/engine.js",
+    "src/normalize.js",
+    "tests/public.test.js"
+  ],
+  "extraChangedFiles": [],
+  "changedLines": 144
+}

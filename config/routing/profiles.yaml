@@ -1,0 +1,79 @@
+schema: routing-profiles-1
+as_of: "2026-08-14"
+notes: "Profiles are capability intents. They resolve against the live catalog; they are not hardcoded model ids."
+profiles:
+  qwen_fast:
+    family: qwen
+    thinking: false
+    latency: FAST
+    reasoning_effort: low
+    tasks:
+      - classification
+      - summarization
+      - conversation
+    required_capabilities:
+      - chat
+    avoid:
+      - architecture
+      - agentic_execution
+  qwen_balanced:
+    family: qwen
+    thinking: true
+    reasoning_effort: low
+    latency: MEDIUM
+    tasks:
+      - summarization
+      - conversation
+      - planning
+      - coding
+    required_capabilities:
+      - chat
+  qwen_reasoning:
+    family: qwen
+    thinking: true
+    reasoning_effort: xhigh
+    tasks:
+      - planning
+      - architecture
+      - debugging
+    required_capabilities:
+      - reasoning
+  qwen_coding:
+    family: qwen
+    thinking: true
+    reasoning_effort: medium
+    tasks:
+      - coding
+      - debugging
+    required_capabilities:
+      - coding
+  qwen_agent:
+    family: qwen
+    thinking: true
+    preserve_thinking: true
+    tasks:
+      - agentic_execution
+    required_capabilities:
+      - tools
+      - agentic
+  qwen_local:
+    family: qwen
+    local_only: true
+    thinking: false
+    required_capabilities:
+      - local
+  glimmer_loop:
+    family: muse
+    local_only: true
+    tasks:
+      - classification
+      - summarization
+      - conversation
+    required_capabilities:
+      - local
+    notes: "Prefer only after a measured local profile is promoted. Marketing claims are not floors."
+  unsloth_local:
+    runtime: unsloth
+    local_only: true
+    required_capabilities:
+      - local

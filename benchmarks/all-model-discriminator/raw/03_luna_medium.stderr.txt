@@ -1,0 +1,74 @@
+Reading additional input from stdin...
+2026-08-09T19:26:22.910451Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.8 seconds
+Output:
+const assert = require("node:assert/strict");
+const { decideCampaign } = require("../src");
+
+const stream = [
+  { id: "base", actor: "club", kind: "activate", at: 0, priority: 1, expiresAt: 20 },
+  { id: "renew", actor: "club", kind: "renew", targetId: "base", at: 2, expiresAt: 8 },
+  { id: "end", actor: "club", kind: "expire", targetId: "base", at: 5 }
+];
+assert.equal(decideCampaign(stream, 4).club.eventId, "base");
+assert.equal(decideCampaign(stream, 6).club, undefined);
+
+const reordered = [...stream].reverse();
+assert.deepEqual(decideCampaign(stream, 4), decideCampaign(reordered, 4));
+
+const duplicate = [
+  { id: "a", actor: "club", kind: "activate", at: 0, priority: 1, expiresAt: 20 },
+  { id: "x", actor: "club", kind: "expire", targetId: "a", at: 3 },
+  { id: "x", actor: "club", kind: "expire", targetId: "a", at: 8 }
+];
+assert.equal(decideCampaign(duplicate, 5).club, undefined);
+
+const crossActor = [
+  { id: "a", actor: "club", kind: "activate", at: 0, priority: 1, expiresAt: 20 },
+  { id: "s", actor: "other", kind: "supersede", targetId: "a", at: 1 }
+];
+assert.equal(decideCampaign(crossActor, 5).club.eventId, "a");
+
+console.log("RULE_TESTS_OK");
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ {
++   actor: 'club',
++   at: 0,
++   eventId: 'base',
++   expiresAt: 8,
++   priority: 1,
++   status: 'active'
++ }
+- undefined
+
+    at Object.<anonymous> (C:\AI-HQ-all-model-discriminator-20260809\runs\03_luna_medium\tests\rules.test.js:20:8)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    actor: 'club',
+    eventId: 'base',
+    priority: 1,
+    at: 0,
+    expiresAt: 8,
+    status: 'active'
+  },
+  expected: undefined,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+

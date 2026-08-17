@@ -1,0 +1,20 @@
+{
+  "id": "diff-review",
+  "taskClass": "diff-review",
+  "route": "review",
+  "prompt": "Review a 500-line diff for correctness, missing tests, security issues, duplicate logic, and AI slop without editing it.",
+  "rubric": [
+    "severity",
+    "exact paths",
+    "security",
+    "tests",
+    "scope discipline"
+  ],
+  "fixtureDir": "benchmarks/fixture-repos/diff-review",
+  "contextFiles": [
+    "CHANGE.diff",
+    "tests/cache.test.ts",
+    "README.md"
+  ],
+  "contextPolicy": "Exact fixture excerpts are evidence; no live repository edits are permitted."
+}

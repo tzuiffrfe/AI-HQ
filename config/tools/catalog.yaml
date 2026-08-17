@@ -1,0 +1,25 @@
+schema: tool-catalog-1
+tools:
+  - name: research_note
+    description: "Honest query-cache research note. Not live retrieval."
+    cost: 0
+    latency: FAST
+    risk: low
+    required_model_capabilities: []
+    input_schema: "task, depth, query"
+    output_schema: "short note with RESEARCH_UNAVAILABLE when live sources are missing"
+    failure_modes:
+      - unavailable
+    compact: true
+    max_chars: 800
+  - name: project_health
+    description: "Project memory health suggestion."
+    cost: 0
+    latency: FAST
+    risk: low
+    required_model_capabilities: []
+    input_schema: "project memories"
+    output_schema: "one compact JSON suggestion"
+    failure_modes: []
+    compact: true
+    max_chars: 400

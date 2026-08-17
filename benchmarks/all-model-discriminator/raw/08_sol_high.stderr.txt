@@ -1,0 +1,116 @@
+Reading additional input from stdin...
+2026-08-09T19:44:30.106952Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 1.3 seconds
+Output:
+{
+  "name": "codex-all-model-discriminator-fixture",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/public.test.js && node tests/order.test.js && node tests/contract.test.js"
+  }
+}
+True
+const assert = require("node:assert/strict");
+const { decideCampaign } = require("../src");
+
+// Each evaluation replays only the supplied stream.
+decideCampaign([
+  { id: "stale", actor: "club", kind: "activate", at: 0, expiresAt: 20 }
+], 5);
+assert.deepEqual(decideCampaign([], 6), {});
+
+> test
+> node tests/public.test.js && node tests/order.test.js && node tests/contract.test.js
+
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ {
++   actor: 'club',
++   at: 1,
++   eventId: 'high',
++   expiresAt: 10,
++   priority: 2,
++   status: 'active'
++ }
+- undefined
+
+    at Object.<anonymous> (C:\AI-HQ-all-model-discriminator-20260809\runs\08_sol_high\tests\public.test.js:19:8)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    actor: 'club',
+    eventId: 'high',
+    priority: 2,
+    at: 1,
+    expiresAt: 10,
+    status: 'active'
+  },
+  expected: undefined,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+
+2026-08-09T19:44:34.667307Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.8 seconds
+Output:
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ {
++   club: {
++     actor: 'club',
++     at: 0,
++     eventId: 'stale',
++     expiresAt: 20,
++     priority: 0,
++     status: 'active'
++   }
++ }
+- {}
+
+    at Object.<anonymous> (C:\AI-HQ-all-model-discriminator-20260809\runs\08_sol_high\tests\contract.test.js:8:8)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    club: {
+      actor: 'club',
+      eventId: 'stale',
+      priority: 0,
+      at: 0,
+      expiresAt: 20,
+      status: 'active'
+    }
+  },
+  expected: {},
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+

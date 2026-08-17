@@ -1,0 +1,227 @@
+schema: local-intelligence-lab-1
+as_of: "2026-08-14"
+download_default: false
+auto_promote: false
+headroom_fraction: 0.22
+min_free_ram_gb: 6
+acceptable_ttft_ms: 8000
+acceptable_tok_s: 4
+notes: "Candidates are DISCOVERED until measured. Marketing scores are not HQ quality floors. Qwen 3.8 has no official sub-27B dense checkpoint; Muse Glimmer has no official sub-30B checkpoint. Practical local identity is the same weights at a legitimate Unsloth GGUF quant."
+models_dir: data/local-models
+limited_context: 512
+safe_context: 4096
+
+runtimes:
+  - id: unsloth
+    provider: local-unsloth
+    openai_compat: true
+    default_ports:
+      - 8001
+      - 8000
+      - 8888
+    env_urls:
+      - UNSLOTH_BASE_URL
+      - UNSLOTH_STUDIO_URL
+  - id: ollama
+    provider: local-ollama
+    openai_compat: false
+    default_ports:
+      - 11434
+  - id: llamacpp
+    provider: local-llamacpp
+    openai_compat: true
+    default_ports:
+      - 8080
+      - 8081
+    env_urls:
+      - LLAMACPP_BASE_URL
+  - id: openai_local
+    provider: local-openai
+    openai_compat: true
+    default_ports:
+      - 1234
+      - 1235
+      - 5000
+    env_urls:
+      - LOCAL_OPENAI_BASE_URL
+
+candidates:
+  - id: qwen3.8-27b
+    family: qwen
+    display_name: Qwen3.8-27B
+    params_b: 27
+    dense: true
+    multimodal: true
+    license: Apache-2.0
+    source: https://huggingface.co/Qwen/Qwen3.8-27B
+    official_ids:
+      - Qwen/Qwen3.8-27B
+      - Qwen/Qwen3.8-27B-FP8
+    fp8_practical: false
+    fp8_note: "Do not assume FP8 fits this machine. Official BF16 exists. FP8 is a candidate only if a real weight repo is present."
+    context_native: 262144
+    vision: true
+    video: true
+    tools: true
+    structured_output: true
+    reasoning_control: true
+    reasoning_params:
+      - enable_thinking
+      - reasoning_effort
+      - preserve_thinking
+    capabilities:
+      - vision
+      - video
+      - document_understanding
+      - chart_analysis
+      - visual_coding
+      - coding
+      - agentic
+    skills:
+      - coding
+      - debugging
+      - research_assist
+      - planning
+      - summarization
+      - tool_use
+      - agentic
+      - vision
+      - conversation
+    estimated_bytes_per_param:
+      Q2: 0.35
+      Q3: 0.45
+      Q4: 0.57
+      Q5: 0.70
+      Q6: 0.80
+      Q8: 1.05
+      FP8: 1.05
+      BF16: 2.0
+    known_quants:
+      BF16:
+        exists: true
+        repo: Qwen/Qwen3.8-27B
+      FP8:
+        exists: unknown
+        repo: Qwen/Qwen3.8-27B-FP8
+      IQ2_XXS:
+        exists: true
+        repo: unsloth/Qwen3.8-27B-GGUF
+        file: Qwen3.8-27B-UD-IQ2_XXS.gguf
+        bytes: 9010000000
+      Q2:
+        exists: true
+        repo: unsloth/Qwen3.8-27B-GGUF
+        file: Qwen3.8-27B-UD-Q2_K_XL.gguf
+        bytes: 10680000000
+      Q3:
+        exists: true
+        repo: unsloth/Qwen3.8-27B-GGUF
+        file: Qwen3.8-27B-UD-Q3_K_XL.gguf
+        bytes: 13440000000
+      Q4:
+        exists: true
+        repo: unsloth/Qwen3.8-27B-GGUF
+        file: Qwen3.8-27B-UD-Q4_K_XL.gguf
+        bytes: 17920000000
+      Q5:
+        exists: true
+        repo: unsloth/Qwen3.8-27B-GGUF
+        file: Qwen3.8-27B-UD-Q5_K_XL.gguf
+        bytes: 20220000000
+      Q8:
+        exists: true
+        repo: unsloth/Qwen3.8-27B-GGUF
+        file: Qwen3.8-27B-Q8_0.gguf
+        bytes: 29050000000
+    serve_alias: qwen3.8-local
+    gguf_repo: unsloth/Qwen3.8-27B-GGUF
+    layers: 64
+    kv_heads: 4
+    head_dim: 256
+    vision_overhead_gb: 1.2
+  - id: muse-glimmer-30b
+    family: muse
+    display_name: Muse Glimmer 30B
+    params_b: 30
+    dense: true
+    multimodal: true
+    license: Apache-2.0
+    source: https://huggingface.co/collections
+    official_ids:
+      - meta-models/Muse-Glimmer-30B
+      - meta-models/Muse-Glimmer-30B-GGUF
+      - unsloth/Muse-Glimmer-30B-GGUF
+    context_native: 131072
+    vision: true
+    video: false
+    tools: true
+    structured_output: true
+    reasoning_control: false
+    speculative: dflash
+    dflash_note: "Measure with and without. Disable if slower on this machine."
+    capabilities:
+      - coding
+      - debugging
+      - agentic
+      - tool_use
+      - planning
+      - vision
+    skills:
+      - coding
+      - debugging
+      - planning
+      - summarization
+      - tool_use
+      - agentic
+      - vision
+      - conversation
+    estimated_bytes_per_param:
+      Q2: 0.35
+      Q3: 0.45
+      Q4: 0.57
+      Q5: 0.70
+      Q6: 0.80
+      Q8: 1.05
+      FP8: 1.05
+      BF16: 2.0
+    known_quants:
+      BF16:
+        exists: true
+        repo: meta-models/Muse-Glimmer-30B
+      IQ2_XXS:
+        exists: true
+        repo: unsloth/Muse-Glimmer-30B-GGUF
+        file: Muse-Glimmer-30B-UD-IQ2_XXS.gguf
+        bytes: 10750000000
+      Q2:
+        exists: true
+        repo: unsloth/Muse-Glimmer-30B-GGUF
+        file: Muse-Glimmer-30B-UD-Q2_K_XL.gguf
+        bytes: 12440000000
+      Q3:
+        exists: true
+        repo: unsloth/Muse-Glimmer-30B-GGUF
+        file: Muse-Glimmer-30B-UD-Q3_K_XL.gguf
+        bytes: 13360000000
+      Q4:
+        exists: true
+        repo: unsloth/Muse-Glimmer-30B-GGUF
+        file: Muse-Glimmer-30B-UD-Q4_K_XL.gguf
+        bytes: 15880000000
+      Q5:
+        exists: true
+        repo: unsloth/Muse-Glimmer-30B-GGUF
+        file: Muse-Glimmer-30B-UD-Q5_K_M.gguf
+        bytes: 19190000000
+      Q8:
+        exists: true
+        repo: unsloth/Muse-Glimmer-30B-GGUF
+        file: Muse-Glimmer-30B-Q8_0.gguf
+        bytes: 29610000000
+    serve_alias: muse-glimmer-local
+    gguf_repo: unsloth/Muse-Glimmer-30B-GGUF
+    layers: 48
+    kv_heads: 8
+    head_dim: 128
+    vision_overhead_gb: 0.8
+    marketing_claim: "Do not assume Muse beats Qwen. Benchmark."

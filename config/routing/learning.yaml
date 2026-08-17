@@ -1,0 +1,28 @@
+bounded_multiplier:
+  min: 0.85
+  max: 1.18
+min_samples: 8
+recent_window: 200
+optimize: quality_reliability_over_cost
+fields:
+  - task
+  - provider
+  - model
+  - route
+  - cost
+  - latency_ms
+  - quality_score
+  - rewrite_rate
+  - failure_rate
+  - user_feedback
+feedback_signals:
+  - good
+  - bad
+  - too_verbose
+  - too_formal
+  - not_helpful
+  - incorrect
+  - great
+communicator_never_uses:
+  - codex
+  - cursor

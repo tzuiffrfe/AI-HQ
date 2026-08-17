@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI HQ Control Center</title>
+  <style>
+    :root { --bg:#f6f1e8; --ink:#1f1a17; --accent:#c45c4a; --card:#fffdf8; --muted:#6b625c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font: 15px/1.45 Georgia, serif; background:var(--bg); color:var(--ink); }
+    header { padding:1.1rem 1.4rem; border-bottom:1px solid #e6d9cc; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+    h1 { margin:0; font-size:1.3rem; }
+    main { display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; padding:1rem 1.4rem 2rem; }
+    section { background:var(--card); border:1px solid #eadfd4; border-radius:14px; padding:1rem; min-width:0; }
+    h2 { margin:0 0 .55rem; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); }
+    textarea { width:100%; min-height:72px; padding:.55rem; border-radius:10px; border:1px solid #d8cbbf; font: inherit; }
+    button { background:var(--ink); color:white; border:0; border-radius:999px; padding:.4rem .85rem; cursor:pointer; }
+    pre { white-space:pre-wrap; font: 11px/1.4 ui-monospace, Consolas, monospace; color:var(--muted); max-height:240px; overflow:auto; }
+    .row { display:flex; gap:.5rem; align-items:center; margin:.4rem 0 0.7rem; flex-wrap:wrap; }
+    .why { color:var(--ink); font: 13px/1.45 Georgia, serif; }
+    @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI HQ 5.0</h1>
+    <span>secondary view · same core state as the terminal · nothing runs until you ask</span>
+  </header>
+  <main>
+    <section>
+      <h2>Ask HQ</h2>
+      <textarea id="prompt" placeholder="Ask HQ… it will choose tool → skill → context → model"></textarea>
+      <div class="row"><button id="send">Plan is owned by the terminal; this still runs the pipeline</button></div>
+      <div id="answer"></div>
+    </section>
+    <section>
+      <h2>Why this model?</h2>
+      <div class="why" id="router"></div>
+    </section>
+    <section>
+      <h2>Ops</h2>
+      <pre id="ops"></pre>
+    </section>
+    <section>
+      <h2>Operating mode / budget</h2>
+      <pre id="mode"></pre>
+    </section>
+    <section>
+      <h2>Providers / health</h2>
+      <pre id="overview"></pre>
+    </section>
+    <section>
+      <h2>Local backends</h2>
+      <div class="row">
+        <button id="bench">Benchmark</button>
+        <button id="winnersbtn">Winners</button>
+      </div>
+      <pre id="local"></pre>
+    </section>
+    <section>
+      <h2>Task winners</h2>
+      <pre id="winnersbox"></pre>
+    </section>
+    <section>
+      <h2>Routing profiles</h2>
+      <pre id="profiles"></pre>
+    </section>
+    <section>
+      <h2>Telemetry</h2>
+      <pre id="telemetry"></pre>
+    </section>
+    <section>
+      <h2>Costs</h2>
+      <pre id="cost"></pre>
+    </section>
+    <section>
+      <h2>Agents / tools</h2>
+      <pre id="agents"></pre>
+    </section>
+    <section>
+      <h2>Identity</h2>
+      <pre id="identity"></pre>
+    </section>
+    <section>
+      <h2>Memory</h2>
+      <pre id="memory"></pre>
+    </section>
+    <section>
+      <h2>Matrix</h2>
+      <pre id="matrix"></pre>
+    </section>
+  </main>
+  <script>
+    function money(v, basis) {
+      if (v == null) return "unknown";
+      const n = Number(v);
+      if (!Number.isFinite(n)) return "unknown";
+      const shown = "€" + n.toFixed(4);
+      return basis && basis !== "MEASURED" ? shown + " (" + basis + ", not an invoice)" : shown;
+    }
+    async function load() {
+      const snap = await fetch("/api/snapshot").then(r => r.json());
+      const c = snap.control || {};
+      const t = snap.latest_trace || {};
+      const exp = t.explanation || (c.latest_route || {}).explanation || c.latest_route || {};
+      const eco = c.costs || snap.economy || {};
+      document.getElementById("identity").textContent = JSON.stringify(snap.identity, null, 2);
+      document.getElementById("overview").textContent = JSON.stringify(c.health || snap.providers, null, 2);
+      document.getElementById("local").textContent = JSON.stringify({
+        backends: c.local_backends, candidates: c.local_candidates, lab: c.local_lab, training: c.training
+      }, null, 2);
+      document.getElementById("winnersbox").textContent = JSON.stringify(c.winners || {}, null, 2);
+      document.getElementById("profiles").textContent = JSON.stringify(c.routing_profiles, null, 2);
+      document.getElementById("telemetry").textContent = JSON.stringify(c.telemetry, null, 2);
+      document.getElementById("agents").textContent = JSON.stringify({agents: c.active_agents, tools: c.tools}, null, 2);
+      document.getElementById("matrix").textContent = JSON.stringify(c.routing_matrix, null, 2);
+      document.getElementById("mode").textContent = JSON.stringify({
+        operating_mode: c.operating_mode || snap.operating_mode, budget: c.budget
+      }, null, 2);
+      document.getElementById("cost").textContent = JSON.stringify(eco, null, 2);
+      document.getElementById("ops").textContent = JSON.stringify({
+        mode: c.operating_mode,
+        router: c.active_router,
+        cache: snap.cache,
+        paid_calls: eco.paid_calls,
+        model_calls: eco.model_calls,
+        fallback: t.rejected_routes
+      }, null, 2);
+      document.getElementById("memory").textContent = (snap.memory_preview || []).map(m => `${m.layer} ${m.key} (${m.origin})`).join("\n");
+      const rejected = (exp.rejected || t.rejected_routes || []).slice(0, 6).map(x => "<div>- " + x + "</div>").join("");
+      document.getElementById("router").innerHTML = exp.selected ? (
+        "<div><strong>Task:</strong> " + (exp.task || t.task_class || "") + "</div>" +
+        "<div><strong>Selected:</strong> " + (exp.selected || t.model || "") + " / " + (exp.provider || t.provider || "") + "</div>" +
+        "<div><strong>Why:</strong> " + (exp.why || t.gate_reason || "") + "</div>" +
+        "<div><strong>Fallback:</strong> " + (exp.fallback || "hq-offline") + "</div>" +
+        "<div><strong>Cost:</strong> " + money(t.actual_cost_eur, t.cost_basis) + "</div>" +
+        (rejected ? "<div><strong>Rejected:</strong></div>" + rejected : "")
+      ) : "No trace yet.";
+    }
+    document.getElementById("send").onclick = async () => {
+      const text = document.getElementById("prompt").value;
+      const result = await fetch("/api/chat", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({text})}).then(r => r.json());
+      document.getElementById("answer").textContent = result.text;
+      await load();
+    };
+    document.getElementById("bench").onclick = async () => {
+      const result = await fetch("/api/lab", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({action:"benchmark"})}).then(r => r.json());
+      document.getElementById("local").textContent = JSON.stringify(result, null, 2);
+    };
+    document.getElementById("winnersbtn").onclick = async () => {
+      const result = await fetch("/api/lab", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({action:"winners"})}).then(r => r.json());
+      document.getElementById("winnersbox").textContent = JSON.stringify(result, null, 2);
+    };
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+projects:
+  - id: ai-hq
+    name: AI HQ
+    status: active
+    stack: Python routing CLI, provider registry, HQ 2.0 identity layer
+    goals: Persistent identity independent of the underlying model
+    decisions: Existing orchestrator remains the recommendation CLI; HQ owns personality and memory
+    known_issues: Free external providers stay shadow-only until billing guards are proven
+    next_actions: Connect the new Codex account via official CLI auth
+    constraints: Do not hard-code secrets or account IDs
+  - id: spider-man-nexus
+    name: Spider-Man Nexus
+    status: active
+    stack: TypeScript/React domain cache
+    known_issues: Cache key prefix collisions must not wipe sibling entities
+  - id: bargainfinder
+    name: BargainFinder
+    status: tracked
+  - id: football-universe
+    name: Football Universe
+    status: tracked
+    constraints: Provenance and factual/simulation separation

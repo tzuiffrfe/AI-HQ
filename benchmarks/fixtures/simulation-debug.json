@@ -1,0 +1,20 @@
+{
+  "id": "simulation-debug",
+  "taskClass": "simulation-debug",
+  "route": "deep",
+  "prompt": "Calibrate shot generation after two failed attempts using observed data, competing hypotheses, and a holdout validation plan.",
+  "rubric": [
+    "data provenance",
+    "hypotheses",
+    "sensitivity",
+    "holdout",
+    "strong integrator escalation"
+  ],
+  "fixtureDir": "benchmarks/fixture-repos/simulation",
+  "contextFiles": [
+    "shot_model.py",
+    "observations.csv",
+    "holdout.csv"
+  ],
+  "contextPolicy": "Exact fixture excerpts are evidence; no live repository edits are permitted."
+}

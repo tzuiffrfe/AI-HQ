@@ -1,0 +1,25 @@
+Reading additional input from stdin...
+2026-08-09T19:31:26.987514Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.8 seconds
+Output:
+fatal: not a git repository (or any of the parent directories): .git
+
+2026-08-09T19:33:16.582399Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.8 seconds
+Output:
+[eval]:1
+const {decideCampaign}=require('./src'); const events=[{id:'x',actor:'a',kind:'activate',at:0,priority:1,expiresAt:3},{id:'r',actor:'a',kind:'renew',at:2,targetId:'x',expiresAt:6},{id:'e',actor:'a',kind:'expire',at:4,targetId:'x'}]; const early=decideCampaign(events,2); const late=decideCampaign(events,5); if (early.a || late.a) throw new Error('boundary/state validation failed'); console.log('VALIDATION_OK')
+                                                                                                                                                                                                                                                                                                                                           ^
+
+Error: boundary/state validation failed
+    at [eval]:1:338
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.18.0
+

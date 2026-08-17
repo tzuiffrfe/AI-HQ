@@ -1,0 +1,26 @@
+name: Skill
+description: New YAML skill or skill catalog change
+title: "[skill] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: skill_id
+    attributes:
+      label: Proposed skill id
+    validations:
+      required: true
+  - type: textarea
+    id: trigger
+    attributes:
+      label: When should HQ use this skill?
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification / done-when
+  - type: textarea
+    id: yaml
+    attributes:
+      label: Proposed YAML sketch (optional)
+      description: Prefer adding under config/skills/ via `python -m aihq skills create`

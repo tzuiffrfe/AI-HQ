@@ -1,0 +1,31 @@
+thresholds:
+  already_good: 0.90
+  targeted: 0.80
+  rewrite: 0.65
+weights:
+  default:
+    naturalness: 20
+    personality_fit: 15
+    relevance: 15
+    task_success: 15
+    clarity: 10
+    verbosity: 8
+    structure: 7
+    empathy: 5
+    directness: 5
+  coding:
+    task_success: 30
+    factuality: 20
+    clarity: 15
+    context_usage: 10
+    naturalness: 10
+    personality_fit: 5
+    structure: 10
+  conversation:
+    naturalness: 25
+    personality_fit: 20
+    relevance: 15
+    empathy: 10
+    verbosity: 10
+    clarity: 10
+    directness: 10

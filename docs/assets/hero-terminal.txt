@@ -1,0 +1,14 @@
+AI HQ 5.2                          AUTO  ● READY
+personal AI efficiency coach
+────────────────────────────────────────────────
+COACH
+[N] Do I need AI?   [P] Optimize a prompt   [A] Audit
+────────────────────────────────────────────────
+ASK HQ
+> What is 15% of 80?
+
+TOOL ROUTE   calculator
+AI usage     NONE
+Cost         €0.00  MEASURED
+
+[N] need AI   [P] prompt   [A] audit   [Q] quit

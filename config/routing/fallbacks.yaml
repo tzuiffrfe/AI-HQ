@@ -1,0 +1,37 @@
+schema: fallback-chains-1
+max_hops: 4
+never_retry_same: true
+chains:
+  auth:
+    - next_provider
+    - offline
+  rate:
+    - next_provider
+    - local
+    - offline
+  context:
+    - compress
+    - larger_context
+    - offline
+  timeout:
+    - faster
+    - offline
+  tool:
+    - tool_compatible
+    - offline
+  unavailable:
+    - local
+    - offline
+  quality:
+    - stronger
+    - offline
+  generic:
+    - fallback
+    - local
+    - offline
+local_order:
+  - local-unsloth
+  - local-ollama
+  - local-llamacpp
+  - local-openai
+  - offline

@@ -1,0 +1,42 @@
+schema: agent-policies-1
+default: hq_turn
+agents:
+  hq_turn:
+    goal: "Answer one user request with HQ identity."
+    allowed_tools:
+      - research_note
+      - project_health
+    budget_eur: null
+    token_budget: operating_mode
+    tool_budget: 8
+    time_budget_s: 120
+    step_budget: 4
+    model_budget: 2
+    model_policy: operating_mode
+    timeout_s: 120
+    retry_policy: classified_fallback
+    success: "User-visible answer exists and pipeline completed."
+    failure_recovery: "Offline engine with same identity and task context."
+    escalation: "QUALITY or MAX_QUALITY only when complexity is complex and paid is allowed."
+    context_policy: "Tier 0-2 for simple; add tier 3 for medium; tier 4 compressed history for complex."
+    max_loops: 1
+    stop_on:
+      - no_progress
+      - repeated_tool
+      - step_budget
+    definition_of_done: "One generate pass, optional communicator, stop."
+  local_lab:
+    goal: "Measure a local model without promoting it."
+    allowed_tools: []
+    model_policy: local_only
+    timeout_s: 180
+    max_loops: 1
+    success: "Profile row written with viable flag."
+    definition_of_done: "Estimate or live probe finished; auto_route unchanged."
+loop:
+  - plan
+  - execute
+  - inspect
+  - verify
+  - fix_if_needed
+  - stop

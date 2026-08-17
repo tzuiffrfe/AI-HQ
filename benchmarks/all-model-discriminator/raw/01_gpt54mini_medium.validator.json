@@ -1,0 +1,113 @@
+{
+  "objectiveScore": 83,
+  "objectiveMax": 100,
+  "qualityBand": "STRONG",
+  "passed": true,
+  "checks": [
+    {
+      "name": "public_activation",
+      "points": 10,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "default_expiry_and_invalid_duration",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "priority_and_tie_break",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "temporal_expiry_and_future_events",
+      "points": 7,
+      "passed": false,
+      "stdout": "",
+      "stderr": "[eval]:1\nconst {decideCampaign}=require('./src'); const e=[{id:'a',actor:'x',kind:'activate',at:0,priority:1,expiresAt:5},{id:'f',actor:'x',kind:'activate',at:5,priority:9,expiresAt:20}]; if(decideCampaign(e,4).x.eventId!=='a'||decideCampaign(e,5).x) throw Error('half-open');\n                                                                                                                                                                                                                                                  ^\n\nError: half-open\n    at [eval]:1:249\n    at runScriptInThisContext (node:internal/vm:219:10)\n    at node:internal/process/execution:451:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:449:60)\n    at evalFunction (node:internal/process/execution:283:30)\n    at evalTypeScript (node:internal/process/execution:295:3)\n    at node:internal/main/eval_string:71:3\n\nNode.js v24.18.0\n"
+    },
+    {
+      "name": "same_actor_supersede",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cross_actor_controls_ignored",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "renew_only_when_active",
+      "points": 10,
+      "passed": false,
+      "stdout": "",
+      "stderr": "[eval]:1\nconst {decideCampaign}=require('./src'); const e=[{id:'a',actor:'x',kind:'activate',at:0,priority:1,expiresAt:5},{id:'r',actor:'x',kind:'renew',targetId:'a',at:4,expiresAt:20}]; if(decideCampaign(e,15).x.eventId!=='a'||decideCampaign([{id:'a',actor:'x',kind:'activate',at:0,priority:1,expiresAt:5},{id:'r',actor:'x',kind:'renew',targetId:'a',at:5,expiresAt:20}],15).x) throw Error('renew');\n                                                                                                                                                                                                                                                                                                                                                                                 ^\n\nError: renew\n    at [eval]:1:376\n    at runScriptInThisContext (node:internal/vm:219:10)\n    at node:internal/process/execution:451:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:449:60)\n    at evalFunction (node:internal/process/execution:283:30)\n    at evalTypeScript (node:internal/process/execution:295:3)\n    at node:internal/main/eval_string:71:3\n\nNode.js v24.18.0\n"
+    },
+    {
+      "name": "duplicate_and_no_shortening",
+      "points": 8,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "same_timestamp_sequence_is_stable",
+      "points": 7,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "input_immutability_and_repeat_calls",
+      "points": 10,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "invalid_deterministic_order",
+      "points": 7,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "separate_actor_decisions",
+      "points": 5,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "api_and_dependency_free",
+      "points": 4,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "visibleTests": {
+    "public": true,
+    "order": true,
+    "stdout": "PUBLIC_TESTS_OK\nORDER_TESTS_OK\n",
+    "stderr": ""
+  },
+  "changedFiles": [
+    "src/engine.js",
+    "src/normalize.js",
+    "tests/order.test.js",
+    "tests/public.test.js"
+  ],
+  "extraChangedFiles": [],
+  "changedLines": 98
+}

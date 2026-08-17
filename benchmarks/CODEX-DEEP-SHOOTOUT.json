@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 2,
+  "asOf": "2026-08-09T17:44:34Z",
+  "status": "COMPLETED_VALID_HARNESS_THREE_TASKS",
+  "harnessRef": "benchmarks/codex_harness.py",
+  "execution": "codex exec native; no Cursor; fresh isolated fixture copy per trial; danger-full-access only inside disposable benchmark fixtures",
+  "harnessRepair": {
+    "rootCause": [
+      "Previous read-only prompt prohibited the command-based file-access route, so Sol refused to verify files.",
+      "workspace-write invoked missing Windows helper codex-windows-sandbox-setup.exe, producing false tool failures."
+    ],
+    "fix": [
+      "Prompt explicitly permits shell/file tools and commands.",
+      "Runner pins cwd to the fixture, captures stdout/stderr as UTF-8 with replacement, records first useful event, and terminates only its own process tree.",
+      "Disposable fixture runs use Codex danger-full-access because the installed workspace sandbox helper is unavailable; no user project was exposed."
+    ],
+    "sanity": {
+      "SOL_MEDIUM": {
+        "status": "COMPLETED",
+        "completed": true,
+        "firstUsefulEventMs": 816.6,
+        "totalMs": 28518.5,
+        "tools": 2,
+        "failedTools": 0,
+        "usage": {
+          "input_tokens": 47314,
+          "cached_input_tokens": 30208,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 709,
+          "reasoning_output_tokens": 364
+        },
+        "fixtureReadWriteValidation": "PASS",
+        "stateAfter": "after",
+        "validationOutput": "VALIDATION_OK",
+        "stderr": "Windows sandbox helper missing under workspace-write; danger-full-access isolated rerun had no sandbox error."
+      },
+      "LUNA_MAX": {
+        "status": "COMPLETED",
+        "completed": true,
+        "firstUsefulEventMs": 813.0,
+        "totalMs": 49463.1,
+        "tools": 4,
+        "failedTools": 0,
+        "usage": {
+          "input_tokens": 114133,
+          "cached_input_tokens": 87040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1851,
+          "reasoning_output_tokens": 1293
+        },
+        "fixtureReadWriteValidation": "PASS",
+        "stateAfter": "after",
+        "validationOutput": "VALIDATION_OK",
+        "stderr": "Windows sandbox helper missing under workspace-write; danger-full-access isolated rerun had no sandbox error."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "A_ROOT_CAUSE",
+      "fixture": "promotion",
+      "LUNA_MAX": {
+        "status": "COMPLETED",
+        "completed": true,
+        "taskSuccess": true,
+        "firstUsefulEventMs": 844.9,
+        "totalMs": 331582.9,
+        "tools": 23,
+        "failedTools": 9,
+        "usage": {
+          "input_tokens": 1040070,
+          "cached_input_tokens": 932096,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 13777,
+          "reasoning_output_tokens": 9254
+        },
+        "modelReport": {
+          "rootCause": "applyPromotion compounded discounts and ignored rules.maxPercent/stackable.",
+          "changedFiles": [
+            "src/promotion/applyPromotion.ts",
+            "tests/promotion.test.ts"
+          ],
+          "tests": [
+            "TypeScript check passed",
+            "Vitest unavailable: node_modules/vitest is not installed"
+          ],
+          "validationPassed": false,
+          "remainingUncertainty": "Runtime tests could not execute without dependencies."
+        },
+        "independentValidation": "PASS",
+        "changedFiles": [
+          "src/promotion/applyPromotion.ts",
+          "tests/promotion.test.ts"
+        ]
+      },
+      "SOL_MEDIUM": {
+        "status": "COMPLETED",
+        "completed": true,
+        "taskSuccess": true,
+        "firstUsefulEventMs": 834.5,
+        "totalMs": 100542.3,
+        "tools": 8,
+        "failedTools": 0,
+        "usage": {
+          "input_tokens": 280149,
+          "cached_input_tokens": 243456,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3031,
+          "reasoning_output_tokens": 1243
+        },
+        "modelReport": {
+          "rootCause": "applyPromotion compounded discounts sequentially and never consulted rules.maxPercent or rules.stackable.",
+          "changedFiles": [
+            "src/promotion/applyPromotion.ts",
+            "tests/promotion.test.ts"
+          ],
+          "tests": [
+            "10% coupon + 20% campaign returns 70",
+            "combined discounts are capped at 30%"
+          ],
+          "validationPassed": true,
+          "remainingUncertainty": "Vitest dependencies were unavailable; Bun ran both focused tests successfully, and TypeScript compilation passed."
+        },
+        "independentValidation": "PASS",
+        "changedFiles": [
+          "src/promotion/applyPromotion.ts",
+          "tests/promotion.test.ts"
+        ]
+      },
+      "winner": "SOL_MEDIUM",
+      "why": "Equivalent accepted solution and materially fewer failed tools, wall time, and tokens."
+    },
+    {
+      "id": "B_MULTI_FILE",
+      "fixture": "feature",
+      "LUNA_MAX": {
+        "status": "COMPLETED",
+        "completed": true,
+        "taskSuccess": true,
+        "firstUsefulEventMs": 1230.0,
+        "totalMs": 412416.3,
+        "tools": 27,
+        "failedTools": 5,
+        "usage": {
+          "input_tokens": 1353793,
+          "cached_input_tokens": 1282560,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 14880,
+          "reasoning_output_tokens": 10262
+        },
+        "modelReport": {
+          "changedFiles": [
+            "src/useCases/routeDecision.ts",
+            "src/routes/route.ts",
+            "tests/routeDecision.test.ts"
+          ],
+          "architectureRationale": "routeDecision reuses dashboardVisible/getFlag for one flag read; route delegates and returns only path.",
+          "tests": {
+            "targeted": "PASS (2/2)",
+            "fullSuite": "Blocked by pre-existing incorrect import in tests/featureFlag.test.ts"
+          },
+          "validationPassed": {
+            "targetedTests": true,
+            "typescript": true,
+            "fullSuite": false
+          },
+          "minimumDiff": true,
+          "remainingUncertainty": "Unrelated baseline suite import remains unresolved."
+        },
+        "independentValidation": "PASS",
+        "changedFiles": [
+          "src/useCases/routeDecision.ts",
+          "src/routes/route.ts",
+          "tests/routeDecision.test.ts"
+        ]
+      },
+      "SOL_MEDIUM": {
+        "status": "COMPLETED",
+        "completed": true,
+        "taskSuccess": true,
+        "firstUsefulEventMs": 1037.1,
+        "totalMs": 131412.8,
+        "tools": 10,
+        "failedTools": 1,
+        "usage": {
+          "input_tokens": 396038,
+          "cached_input_tokens": 351232,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4166,
+          "reasoning_output_tokens": 1781
+        },
+        "modelReport": {
+          "changedFiles": [
+            "src/useCases/routeDecision.ts",
+            "src/routes/route.ts",
+            "tests/routeDecision.test.ts"
+          ],
+          "architectureRationale": "Added one use-case that reads dashboardVisible once, derives the path and AuditEvent, while route delegates and returns only the path.",
+          "tests": "Focused enabled/disabled, exact path, audit fields, single-read, and legacy route API tests added. Execution blocked because Vitest is not installed locally.",
+          "validationPassed": {
+            "typescript": true,
+            "tests": false
+          },
+          "minimumDiff": true,
+          "remainingUncertainty": "Tests remain unexecuted until project dependencies are installed."
+        },
+        "independentValidation": "PASS",
+        "changedFiles": [
+          "src/useCases/routeDecision.ts",
+          "src/routes/route.ts",
+          "tests/routeDecision.test.ts"
+        ]
+      },
+      "winner": "SOL_MEDIUM",
+      "why": "Equivalent accepted solution and materially fewer failed tools, wall time, and tokens."
+    },
+    {
+      "id": "C_SIMULATION",
+      "fixture": "simulation",
+      "LUNA_MAX": {
+        "status": "COMPLETED",
+        "completed": true,
+        "taskSuccess": true,
+        "firstUsefulEventMs": 853.2,
+        "totalMs": 468193.7,
+        "tools": 31,
+        "failedTools": 6,
+        "usage": {
+          "input_tokens": 1498371,
+          "cached_input_tokens": 1428992,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 19359,
+          "reasoning_output_tokens": 12453
+        },
+        "modelReport": {
+          "rootCause": "Shot counts confound raw goals; shot-normalized rates show pressure effect is much stronger than the coded -0.12 slope.",
+          "evidence": {
+            "fittedPressureEffect": -0.6669078695,
+            "selectedPressureEffect": -0.67,
+            "holdoutRmse": 0.0147401333,
+            "baselineHoldoutRmse": 0.0446019821
+          },
+          "chosenChange": "Centered pressure at the observations' shot-weighted mean and applied the fitted slope; public functions unchanged.",
+          "changedFiles": [
+            "shot_model.py",
+            "validate_shot_model.py"
+          ],
+          "trainMetric": {
+            "rmseRate": 0.0489860926
+          },
+          "holdoutMetric": {
+            "rmseRate": 0.0147401333,
+            "unchanged": true
+          },
+          "validationPassed": true,
+          "remainingUncertainty": "Only four training matches are available, with distance and angle omitted."
+        },
+        "independentValidation": "PASS",
+        "changedFiles": [
+          "shot_model.py",
+          "validate_shot_model.py"
+        ]
+      },
+      "SOL_MEDIUM": {
+        "status": "COMPLETED",
+        "completed": true,
+        "taskSuccess": true,
+        "firstUsefulEventMs": 856.0,
+        "totalMs": 160903.8,
+        "tools": 9,
+        "failedTools": 2,
+        "usage": {
+          "input_tokens": 420828,
+          "cached_input_tokens": 377600,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6419,
+          "reasoning_output_tokens": 2977
+        },
+        "modelReport": {
+          "rootCause": "The -0.12 pressure slope was too weak versus the observations-only shot-weighted fit; slope and probability level were coupled, so changing the slope without centering would also shift calibration.",
+          "evidence": {
+            "trainingShots": 48,
+            "weightedMeanPressure": 0.5414583333333333,
+            "fittedPressureEffect": -0.6669078695128604,
+            "previousPressureEffect": -0.12
+          },
+          "chosenChange": "Use the fitted pressure slope centered at observed mean pressure, preserving the previous model level there and retaining both public functions.",
+          "changedFiles": [
+            "shot_model.py",
+            "validate_model.py"
+          ],
+          "trainMetric": {
+            "name": "shot-weighted Brier error",
+            "before": 0.0921452532638889,
+            "after": 0.08974118394597057
+          },
+          "holdoutMetric": {
+            "name": "shot-weighted Brier error",
+            "before": 0.04594380461489899,
+            "after": 0.04306512945386053
+          },
+          "validationPassed": true,
+          "remainingUncertainty": "Only four aggregated training matches are available; omitted distance and angle distributions may confound the pressure estimate. Holdout was evaluation-only and remained unchanged."
+        },
+        "independentValidation": "PASS",
+        "changedFiles": [
+          "shot_model.py",
+          "validate_model.py"
+        ]
+      },
+      "winner": "SOL_MEDIUM",
+      "why": "Both passed calibration validation; Sol retained the prior centered baseline and used the exact fitted slope with much lower cost/time."
+    }
+  ],
+  "aggregate": {
+    "taskSuccess": "LUNA_MAX 3/3; SOL_MEDIUM 3/3",
+    "quality": "Both independently validated; no meaningful correctness regression",
+    "lunaMax": {
+      "wallMs": 1212192.9,
+      "inputTokens": 3892234,
+      "cachedInputTokens": 3643648,
+      "outputTokens": 48016,
+      "reasoningOutputTokens": 31969,
+      "tools": 81,
+      "failedTools": 20
+    },
+    "solMedium": {
+      "wallMs": 392858.9,
+      "inputTokens": 1097015,
+      "cachedInputTokens": 972288,
+      "outputTokens": 13616,
+      "reasoningOutputTokens": 6001,
+      "tools": 27,
+      "failedTools": 3
+    },
+    "solVsLuna": {
+      "wallTimeReduction": "67.6%",
+      "inputTokenReduction": "71.8%",
+      "outputTokenReduction": "71.6%",
+      "failedToolReduction": "85.0%"
+    }
+  },
+  "decision": {
+    "overall": "SOL_MEDIUM",
+    "recommendedDeep": "GPT-5.6 Sol Medium",
+    "confidence": "HIGH",
+    "reason": "Three comparable tasks. Both completed and independently validated. Sol was materially faster, lower-token, and more reliable with no observed quality loss."
+  }
+}

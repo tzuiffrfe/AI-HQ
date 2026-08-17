@@ -1,0 +1,17 @@
+origins:
+  - explicit
+  - inferred
+  - derived
+  - system
+  - project
+explicit_outranks_inferred: true
+inferred_update_after_recurrence: 3
+one_shot_cannot_rewrite_explicit: true
+preference_keys:
+  - prefers_deep_answers
+  - prefers_directness
+  - prefers_examples
+  - prefers_tables_for_comparisons
+  - dislikes_corporate_tone
+  - dislikes_excessive_bullets
+  - likes_brainstorming

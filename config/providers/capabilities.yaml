@@ -1,0 +1,122 @@
+as_of: "2026-08-14"
+catalog_updated_at: "2026-08-14"
+pricing_updated_at: "2026-08-14"
+capabilities_updated_at: "2026-08-14"
+source: "local capability overlay; live catalogs via orchestrator refresh"
+stale_after_hours: 24
+models:
+  - id: hq-offline
+    provider: offline
+    free: true
+    cost_input_per_m: 0
+    cost_output_per_m: 0
+    latency_class: FAST
+    quality_floor: 0.55
+    capabilities: [chat, classify, rewrite, judge]
+    supports_prompt_cache: false
+    supports_response_cache: false
+    supports_sticky_sessions: false
+    supports_batch: false
+    supports_reasoning_control: false
+    supports_tools: false
+    tasks: [casual, conversation, classification, summarization, translation]
+  - id: local-ollama
+    provider: local-ollama
+    free: true
+    cost_input_per_m: 0
+    cost_output_per_m: 0
+    latency_class: MEDIUM
+    quality_floor: 0.45
+    capabilities: [chat, local]
+    supports_prompt_cache: false
+    supports_sticky_sessions: false
+    tasks: [summarization, classification, conversation]
+  - id: gpt-5.4-mini
+    provider: codex
+    free: false
+    quota_weight: 0.3
+    cost_input_per_m: UNKNOWN
+    cost_output_per_m: UNKNOWN
+    latency_class: MEDIUM
+    quality_floor: 0.7
+    capabilities: [chat, code, tools]
+    supports_reasoning_control: true
+    supports_tools: true
+    tasks: [coding]
+    notes: "Use when Codex exposes mini; verify live before routing. Quota weight is documented relative to GPT-5.4, not a live measurement."
+  - id: gpt-5.6-sol
+    provider: codex
+    free: false
+    quota_weight: 1.0
+    quality_floor: 0.8
+    capabilities: [chat, code, tools, reasoning]
+    tasks: [coding, debugging, architecture]
+  - id: gpt-5.6-terra
+    provider: codex
+    free: false
+    quota_weight: 1.2
+    quality_floor: 0.85
+    capabilities: [chat, code, tools, reasoning]
+    tasks: [debugging, architecture, agentic_execution]
+  - id: qwen3.8-cloud
+    provider: qwen
+    display_name: Qwen 3.8 cloud (DashScope)
+    local_or_cloud: cloud
+    auto_route: false
+    lifecycle: discovered
+    free: false
+    quality_floor: 0.78
+    latency_class: MEDIUM
+    context_window: 1000000
+    reasoning_strength: 0.82
+    coding_strength: 0.8
+    vision_strength: 0.75
+    tool_calling: true
+    agentic_strength: 0.78
+    privacy_level: cloud
+    supports_reasoning_control: true
+    supports_tools: true
+    capabilities: [chat, code, tools, reasoning, vision]
+    tasks: [coding, debugging, architecture, agentic_execution, summarization]
+    recommended_tasks: [coding, reasoning, vision]
+    avoid_tasks: [private]
+    fallback_priority: 40
+    notes: "OpenAI-compatible DashScope. Not SMART-default. Requires DASHSCOPE_API_KEY. Hosted Qwen3.8-27B listed as coming soon; use live /models."
+  - id: qwen3.8-local
+    provider: local-unsloth
+    display_name: Qwen 3.8 local
+    local_or_cloud: local
+    auto_route: false
+    lifecycle: discovered
+    family: qwen
+    free: true
+    cost_input_per_m: 0
+    cost_output_per_m: 0
+    quality_floor: 0.62
+    latency_class: MEDIUM
+    context_window: 262144
+    supports_reasoning_control: true
+    supports_tools: true
+    capabilities: [chat, code, tools, reasoning, vision, local]
+    tasks: [coding, summarization, classification, conversation]
+    notes: "Promoted only after local-lab measurement. Official identity is Qwen3.8-27B; practical local file is Unsloth IQ2_XXS GGUF when 27B Q4 does not fit."
+  - id: muse-glimmer-local
+    provider: local-unsloth
+    display_name: Muse Glimmer 30B
+    local_or_cloud: local
+    auto_route: false
+    lifecycle: discovered
+    family: muse
+    free: true
+    cost_input_per_m: 0
+    cost_output_per_m: 0
+    quality_floor: 0.58
+    latency_class: MEDIUM
+    context_window: 131072
+    supports_tools: true
+    capabilities: [chat, code, tools, local, vision]
+    tasks: [classification, summarization, conversation, agentic_execution, coding]
+    recommended_tasks: [classification, summarization, agentic_execution]
+    avoid_tasks: [architecture]
+    notes: "meta-models/Muse-Glimmer-30B. Practical local file is Unsloth IQ2_XXS GGUF. Sequential load with Qwen — do not keep both resident."
+

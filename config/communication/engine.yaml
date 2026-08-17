@@ -1,0 +1,96 @@
+conversation_modes:
+  casual:
+    paragraph_density: low
+    structure: paragraph
+    humor: light
+    directness: 0.62
+    empathy: 0.45
+    verbosity: 0.35
+    formality: 0.18
+  serious:
+    paragraph_density: medium
+    structure: mixed
+    humor: none
+    directness: 0.86
+    empathy: 0.40
+    verbosity: 0.55
+    formality: 0.42
+  technical:
+    paragraph_density: medium
+    structure: technical
+    humor: none
+    directness: 0.84
+    empathy: 0.25
+    verbosity: 0.60
+    formality: 0.28
+  emotional:
+    paragraph_density: low
+    structure: paragraph
+    humor: none
+    directness: 0.48
+    empathy: 0.92
+    verbosity: 0.40
+    formality: 0.12
+  playful:
+    paragraph_density: low
+    structure: paragraph
+    humor: playful
+    directness: 0.55
+    empathy: 0.40
+    verbosity: 0.35
+    formality: 0.12
+  analytical:
+    paragraph_density: medium
+    structure: mixed
+    humor: dry
+    directness: 0.78
+    empathy: 0.28
+    verbosity: 0.62
+    formality: 0.35
+  brainstorming:
+    paragraph_density: medium
+    structure: bullets
+    humor: light
+    directness: 0.50
+    empathy: 0.40
+    verbosity: 0.55
+    formality: 0.16
+  decision:
+    paragraph_density: medium
+    structure: mixed
+    humor: none
+    directness: 0.88
+    empathy: 0.35
+    verbosity: 0.50
+    formality: 0.32
+  urgent:
+    paragraph_density: low
+    structure: numbered
+    humor: none
+    directness: 0.92
+    empathy: 0.30
+    verbosity: 0.28
+    formality: 0.20
+
+skip_model_rewrite:
+  - code_only
+  - json_tool
+  - already_good
+  - tiny
+  - very_short
+
+rewrite_thresholds:
+  already_good: 0.90
+  targeted_min: 0.80
+  rewrite_min: 0.65
+
+high_value_issues:
+  - canned_opener
+  - canned_closer
+  - missed_goal
+  - personality_drift
+  - invented_evidence
+
+preserve_code: true
+never_inject_stock_phrases: true
+communicator_budget: cheap

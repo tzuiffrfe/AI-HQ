@@ -1,0 +1,11 @@
+diff --git a/src/cache.ts b/src/cache.ts
+@@
+-export function get(key: string) { return cache.get(key); }
++export function get(key: string) { return cache.get(key) ?? fetchRemote(key); }
++export function fetchRemote(key: string) { return fetch(`/api/${key}`); }
+ diff --git a/src/ui.tsx b/src/ui.tsx
+@@
+ export function Panel() {
+-  return <section className="panel">Ready</section>;
++  return <section className="panel panel panel-new" aria-live="polite">Ready</section>;
+ }

@@ -1,0 +1,11 @@
+rank_overall,rank_quality,rank_speed,rank_tokens,config,model,reasoning,status,passed,quality,objective,wall_ms,first_useful_ms,first_tool_ms,first_file_mod_ms,input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens,input_plus_output,tool_calls,failed_tools,repeated_commands,changed_files,changed_lines,overall,intelligence_per_1000_tokens,intelligence_per_second
+8,6,10,6,sol_xhigh,gpt-5.6-sol,xhigh,COMPLETED,True,100,50,108037.3,2254.8,14481.1,50961.2,193373,146432,3519,1528,196892,7,2,0,src/checkout.js;tests/public.test.js,22,84.01,0.508,0.926
+10,10,7,10,gpt54mini_medium,gpt-5.4-mini,medium,COMPLETED,True,100,50,93545.5,970.8,8310.3,48018.5,304579,269184,3253,1343,307832,12,4,1,src/checkout.js;tests/public.test.js,13,80.03,0.325,1.069
+4,4,5,4,terra_high,gpt-5.6-terra,high,COMPLETED,True,100,50,79138.1,1113.7,12693.8,46753.1,181373,155392,2248,800,183621,7,1,1,src/checkout.js;tests/public.test.js,13,88.26,0.545,1.264
+6,5,8,5,gpt54_medium,gpt-5.4,medium,COMPLETED,True,100,50,96614.5,987.4,12756.8,38863.9,192028,160128,2537,638,194565,8,1,0,src/checkout.js;tests/public.test.js,14,85.81,0.514,1.035
+5,8,2,8,luna_medium,gpt-5.6-luna,medium,COMPLETED,True,100,50,61535.7,1053.8,6909.9,24799.4,238192,209152,1866,641,240058,7,3,1,src/checkout.js;tests/public.test.js,13,86.19,0.417,1.625
+3,3,3,3,terra_medium,gpt-5.6-terra,medium,COMPLETED,True,100,50,70689.6,1904.8,8652.2,40821.2,170703,141568,1916,651,172619,6,1,0,src/checkout.js;tests/public.test.js,14,90.2,0.579,1.415
+7,7,6,7,gpt55_medium,gpt-5.5,medium,COMPLETED,True,100,50,91461.6,1051.2,8123.5,40845.9,210621,176256,2797,594,213418,15,3,1,src/checkout.js;tests/public.test.js,27,84.67,0.469,1.093
+1,1,1,1,sol_medium,gpt-5.6-sol,medium,COMPLETED,True,100,50,50614.2,1247.8,8600.7,25352.6,130478,107008,1558,386,132036,4,1,0,src/checkout.js;tests/public.test.js,22,98.75,0.757,1.976
+9,9,9,9,luna_xhigh,gpt-5.6-luna,xhigh,COMPLETED,True,100,50,98241.4,911.6,8295.0,31660.7,271620,236800,4087,2421,275707,8,1,0,src/checkout.js;tests/public.test.js,14,81.68,0.363,1.018
+2,2,4,2,sol_high,gpt-5.6-sol,high,COMPLETED,True,100,50,71548.1,2349.2,9681.1,33727.0,151521,126208,2144,980,153665,5,2,0,src/checkout.js;tests/public.test.js,20,90.8,0.651,1.398

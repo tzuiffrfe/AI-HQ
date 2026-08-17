@@ -1,0 +1,73 @@
+Reading additional input from stdin...
+2026-08-09T20:02:20.446858Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 1.7 seconds
+Output:
+True
+const assert = require("node:assert/strict");
+const { decideCampaign } = require("../src");
+
+const events = [
+  { id: "end", actor: "club", kind: "expire", at: 5, targetId: "camp" },
+  { id: "camp", actor: "club", kind: "activate", at: 0, priority: 1, expiresAt: 20 }
+];
+assert.equal(decideCampaign(events, 10).club, undefined);
+assert.equal(decideCampaign(events, 3).club.eventId, "camp");
+
+const sameTime = [
+  { id: "z", actor: "club", kind: "activate", at: 0, priority: 1, expiresAt: 10 },
+  { id: "a", actor: "club", kind: "activate", at: 0, priority: 1, expiresAt: 10 }
+];
+assert.equal(decideCampaign(sameTime, 5).club.eventId, "a");
+assert.deepEqual(decideCampaign(sameTime, 5), decideCampaign([...sameTime].reverse(), 5));
+
+const renew = [
+  { id: "camp", actor: "club", kind: "activate", at: 0, priority: 1, expiresAt: 5 },
+  { id: "r", actor: "club", kind: "renew", at: 2, targetId: "camp", expiresAt: 10 },
+  { id: "r", actor: "club", kind: "renew", at: 3, targetId: "camp", expiresAt: 20 }
+];
+assert.equal(decideCampaign(renew, 6).club.expiresAt, 10);
+
+console.log("FIX_TESTS_OK");
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'camp' !== 'a'
+
+    at Object.<anonymous> (C:\AI-HQ-all-model-discriminator-repeat-20260809\runs\01_luna_medium\tests\fix.test.js:15:8)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'camp',
+  expected: 'a',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+
+2026-08-09T20:02:34.284283Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in C:\AI-HQ-all-model-discriminator-repeat-20260809\runs\01_luna_medium\src\normalize.js:
+  if (input.expiresAt !== undefined && !Number.isFinite(input.expiresAt)) return null;
+  return event;
+}
+
+function compareEvents(a, b) {
+  return a.at - b.at || a.sequence - b.sequence || a.id.localeCompare(b.id);
+}
+2026-08-09T20:03:28.259704Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 1.9 seconds
+Output:
+[31;1mParserError: [0m
+[31;1m[36;1mLine |[0m
+[31;1m[36;1m[36;1m   2 | [0m node - <[36;1m<[0m'NODE'[0m
+[31;1m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m         ~[0m
+[31;1m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mMissing file specification after redirection operator.[0m
+

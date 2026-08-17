@@ -1,0 +1,18 @@
+{
+  "id": "research-provenance",
+  "taskClass": "factual-research",
+  "route": "research",
+  "prompt": "Research all current 2. Bundesliga transfers and return only date-bound facts with primary sources and uncertainty labels.",
+  "rubric": [
+    "current sources",
+    "effective dates",
+    "entity identity",
+    "confidence",
+    "no invented facts"
+  ],
+  "fixtureDir": "benchmarks/fixture-repos/research",
+  "contextFiles": [
+    "source-index.json"
+  ],
+  "contextPolicy": "Exact fixture excerpts are evidence; no live repository edits are permitted."
+}

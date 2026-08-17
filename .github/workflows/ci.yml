@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e .
+      - name: Tests
+        run: python -m unittest discover -s tests -q
+      - name: CLI smoke
+        run: |
+          python -m aihq --help
+          python -m aihq demo need
+          python -m aihq demo prompt
+          python -m aihq demo audit
+          python -m aihq need "What is 15% of 80?"
+          python -m aihq benchmark routing
+          python -m aihq skills
+          python -m aihq doctor
+          python -m aihq privacy
+      - name: Ruff
+        run: |
+          python -m pip install ruff
+          python -m ruff check aihq tests

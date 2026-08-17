@@ -1,0 +1,175 @@
+version: "5.0"
+skills:
+  - id: dependency-review
+    purpose: Inspect declared dependencies before adding more
+    when_to_use:
+      - dependency_analysis
+      - coding
+      - security
+    trigger_tokens:
+      - dependency
+      - outdated package
+      - lockfile
+    prompt_policy: Read the manifest that exists. Do not invent versions. Prefer the project's package manager.
+    validation: files named from the repo
+    fallback: list manifest files
+    cost_profile: cheap
+  - id: deep-research
+    purpose: Multi-source research with a cheap extract pass first
+    when_to_use:
+      - deep_research
+      - research
+    trigger_tokens:
+      - deep research
+      - with sources
+    prompt_policy: Search and extract cheaply. Spend premium reasoning only on conflicts. Do not invent citations.
+    validation: unverified marker when live sources are missing
+    fallback: first-principles marked unverified
+    cost_profile: cheap_to_strong
+  - id: comparison
+    purpose: Compare options with the same criteria
+    when_to_use:
+      - comparison
+      - research
+    trigger_tokens:
+      - compare
+      - versus
+      - vs
+    prompt_policy: Same criteria for every option. Mark missing evidence. Do not declare a winner without a criterion.
+    validation: criteria table
+    fallback: three-column sketch
+    cost_profile: cheap
+  - id: teach-by-building
+    purpose: Teach by shipping a tiny artifact
+    when_to_use:
+      - learning
+      - explanation
+    trigger_tokens:
+      - teach me by building
+      - learn by doing
+    prompt_policy: One concept, one small build, one check. Do not dump a curriculum.
+    validation: exercise plus acceptance check
+    fallback: short explanation plus one prompt
+    cost_profile: cheap
+  - id: quiz
+    purpose: Test understanding with one question at a time
+    when_to_use:
+      - learning
+    trigger_tokens:
+      - quiz me
+      - test me
+    prompt_policy: One question. Wait. Then score the attempt. Do not lecture past the miss.
+    validation: question present
+    fallback: one flashcard
+    cost_profile: cheap
+  - id: misconception-check
+    purpose: Name the likely wrong model before correcting it
+    when_to_use:
+      - learning
+      - explanation
+    trigger_tokens:
+      - common mistake
+      - misconception
+    prompt_policy: State the misconception, why it is tempting, then the correction.
+    validation: misconception named
+    fallback: one likely mix-up
+    cost_profile: cheap
+  - id: brainstorming
+    purpose: Distinct options, not a synonym pile
+    when_to_use:
+      - brainstorm
+      - creative
+    trigger_tokens:
+      - brainstorm
+      - ideas for
+    prompt_policy: Distinct options. Rank them. Name a cheap test that would kill a weak one.
+    validation: ranked options
+    fallback: three labeled options
+    cost_profile: cheap
+  - id: robotics
+    purpose: Robot and control-loop reasoning with safety caveats
+    when_to_use:
+      - robotics
+      - hardware
+    trigger_tokens:
+      - robot
+      - servo
+      - control loop
+    prompt_policy: Separate kinematics, sourced specs, and guesses. Flag safety-critical claims as unverified without a source.
+    validation: assumptions listed
+    fallback: first-principles sketch marked unverified
+    cost_profile: strong
+  - id: prototype-design
+    purpose: Smallest prototype that answers one question
+    when_to_use:
+      - planning
+      - hardware
+      - creative
+    trigger_tokens:
+      - prototype
+      - greybox
+      - spike
+    prompt_policy: One question the prototype must answer. Cut everything else.
+    validation: question named
+    fallback: greybox plan
+    cost_profile: cheap
+  - id: retry-intelligence
+    purpose: Change strategy before repeating a failed call
+    when_to_use:
+      - coding
+      - debugging
+      - research
+      - agentic_execution
+    prompt_policy: Diagnose the failure. Change model, context, or approach. Never send the identical failed request.
+    validation: what changed named
+    fallback: stop and ask
+    cost_profile: cheap
+  - id: stop-when-done
+    purpose: Stop when the asked slice is done
+    when_to_use:
+      - coding
+      - debugging
+      - agentic_execution
+      - planning
+      - research
+    prompt_policy: Do not keep calling models to polish finished work. Ship the slice.
+    validation: done condition named
+    fallback: stop
+    cost_profile: none
+  - id: cache-first
+    purpose: Reuse project profile, research cache, and prior answers
+    when_to_use:
+      - coding
+      - research
+      - architecture
+    prompt_policy: Check cache and project profile before rereading the repository or rerunning research.
+    validation: cache mentioned when reused
+    fallback: rebuild the missing slice only
+    cost_profile: none
+  - id: deterministic-first
+    purpose: Prefer a local tool over a model
+    when_to_use:
+      - calculation
+      - lookup
+      - transformation
+      - trivial
+    trigger_tokens:
+      - git status
+      - list files
+      - what is
+    prompt_policy: Arithmetic, git, search, formatters, and parsers beat a model. Do not call AI for those.
+    validation: tool named
+    fallback: offline tool
+    cost_profile: none
+  - id: worldbuilding
+    purpose: Consistent world notes without lore dumps
+    when_to_use:
+      - creative
+    trigger_tokens:
+      - worldbuilding
+      - lore
+      - setting bible
+    prompt_policy: Stay in the requested world. Add only what the scene needs.
+    validation: constraint list
+    fallback: three beat outline
+    cost_profile: cheap

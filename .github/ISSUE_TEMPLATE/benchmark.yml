@@ -1,0 +1,28 @@
+name: Benchmark
+description: Routing bench or evidence suite improvement
+title: "[benchmark] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What routing decision should this test?
+      description: Control-layer only — not raw LLM intelligence.
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Proposed task fixture
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome (tool vs model, skill, verification)
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Honesty
+      options:
+        - label: Plan-only / offline — no live model calls
+        - label: Result labeled MEASURED in report
+        - label: No invented quality or cost scores

@@ -1,0 +1,13 @@
+id: git-tools
+name: Git tools
+kind: tool
+description: Read-only git status, branch, and recent commits
+capabilities:
+  - filesystem
+  - shell
+filesystem: true
+shell: true
+network: false
+credentials: []
+entry: git.tool:GitStatusTool
+bundled: true

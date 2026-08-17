@@ -1,0 +1,174 @@
+name: AI HQ Control-Layer Evidence Suite
+honest_label: Measures AI HQ's control-layer routing against a naive send-everything-to-AI baseline. Not a benchmark of general LLM intelligence.
+baseline:
+  id: naive
+  name: NAIVE BASELINE
+  definition: Send every task to the default configured AI route (balanced coding route from the provider registry). No deterministic detection, no tool-first routing, no skill selection, no context policy, no verification gate, and no cheapest-sufficient optimization. This is a controlled lab baseline, not a claim about every human developer.
+aihq:
+  name: AI HQ
+  definition: The actual HQ planner (plan_task) with deterministic-first, tool selection, skills, context budget, model routing, verification, and escalation policy.
+executed: false
+note: Plan-only. No cloud model calls. No API keys required.
+tasks:
+  - id: percent
+    prompt: What is 15% of 80?
+    class: deterministic
+    group: deterministic
+    expect:
+      ai_needed: false
+      tool: calculator
+      verification: false
+      premium_justified: false
+  - id: date-math
+    prompt: What is 2026 - 1999?
+    class: deterministic
+    group: deterministic
+    expect:
+      ai_needed: false
+      tool: calculator
+      verification: false
+      premium_justified: false
+  - id: filesystem
+    prompt: does README.md exist?
+    class: deterministic
+    group: deterministic
+    expect:
+      ai_needed: false
+      tool: filesystem
+      verification: false
+      premium_justified: false
+  - id: git
+    prompt: git status
+    class: deterministic
+    group: deterministic
+    expect:
+      ai_needed: false
+      tool: git
+      verification: false
+      premium_justified: false
+  - id: explain
+    prompt: Explain what a hash map is in one paragraph.
+    class: simple_knowledge
+    group: knowledge
+    expect:
+      ai_needed: true
+      tool: none
+      premium_justified: false
+      verification: false
+  - id: coding
+    prompt: implement a small python helper that returns the current git branch
+    class: simple_coding
+    group: coding
+    expect:
+      ai_needed: true
+      skills_any:
+        - coding
+        - git
+        - testing
+      verification: true
+      premium_justified: false
+  - id: refactor
+    prompt: refactor this function with the project test command in mind
+    class: refactor
+    group: coding
+    expect:
+      ai_needed: true
+      skills_any:
+        - refactoring
+        - testing
+        - coding
+      has_context_budget: true
+      verification: true
+      premium_justified: false
+  - id: debug
+    prompt: Find the root cause of this complex multi-file bug in the failing stack trace.
+    class: debugging
+    group: coding
+    expect:
+      ai_needed: true
+      task_any:
+        - debugging
+        - coding
+      verification: true
+      premium_justified: false
+      escalation_noted: true
+  - id: research
+    prompt: Research and compare local vs cloud coding models with sources.
+    class: research
+    group: research
+    expect:
+      ai_needed: true
+      task_any:
+        - research
+        - comparison
+        - deep_research
+      research_funnel: true
+      premium_justified: false
+  - id: learn
+    prompt: Teach me how git rebase works with a small exercise.
+    class: learning
+    group: learning
+    expect:
+      ai_needed: true
+      task_any:
+        - learning
+        - explanation
+      skills_any:
+        - teacher
+        - teach-by-building
+        - learning
+        - socratic-tutor
+      premium_justified: false
+  - id: tests
+    prompt: run the unit tests
+    class: tool_oriented
+    group: tools
+    expect:
+      ai_needed: true
+      skills_any:
+        - testing
+        - coding
+      task_any:
+        - testing
+        - coding
+        - automation
+      premium_justified: false
+  - id: repo
+    prompt: how does this repository work?
+    class: tool_oriented
+    group: tools
+    expect:
+      ai_needed: true
+      skills_any:
+        - repository-onboarding
+        - repository-analysis
+        - coding
+        - teacher
+        - learning
+        - teach-by-building
+      task_any:
+        - repository_analysis
+        - coding
+        - explanation
+      premium_justified: false
+  - id: no-premium
+    prompt: Rename the variable foo to bar in one function.
+    class: efficiency
+    group: efficiency
+    expect:
+      ai_needed: true
+      premium_justified: false
+      verification: true
+  - id: escalate
+    prompt: Design a multi-service architecture with conflicting consistency and latency constraints and a migration plan from the monolith.
+    class: efficiency
+    group: efficiency
+    expect:
+      ai_needed: true
+      task_any:
+        - architecture
+        - planning
+        - coding
+      premium_justified: false
+      escalation_noted: true
+      verification: true

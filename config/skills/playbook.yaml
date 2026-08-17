@@ -1,0 +1,100 @@
+version: "4.5"
+rules:
+  - id: weakest_sufficient
+    tasks:
+      - all
+    instruction: Use the weakest model that still clears the task quality floor. Do not spend premium reasoning on simple work.
+  - id: plan_first
+    tasks:
+      - architecture
+      - planning
+      - agentic_execution
+    instruction: Separate planning from execution. Review the plan before implementing.
+  - id: tight_context
+    tasks:
+      - all
+    instruction: Send only relevant files and facts. Do not dump the whole repository into the prompt.
+  - id: deterministic_first
+    tasks:
+      - all
+    instruction: Use local tools for search, arithmetic, formatting, and known transforms. Do not call a model for deterministic work.
+  - id: cache_stable
+    tasks:
+      - coding
+      - architecture
+      - debugging
+    instruction: Reuse cached project architecture and conventions instead of regenerating them.
+  - id: verify_before_retry
+    tasks:
+      - coding
+      - debugging
+      - testing
+    instruction: Diagnose the failure and change strategy, model, or context before retrying. Never repeat the identical failed request.
+  - id: cheap_first_pass
+    tasks:
+      - coding
+      - summarization
+      - extraction
+      - classification
+      - research
+    instruction: Use an inexpensive model for extraction, summarization, classification, and boilerplate. Send only the hard remainder to a stronger model.
+  - id: verification_routing
+    tasks:
+      - coding
+      - debugging
+    instruction: Prefer cheaper models for preliminary checks and stronger models for final verification when quality is high or critical.
+  - id: batch_similar
+    tasks:
+      - all
+    instruction: Batch similar operations when that reduces context and setup overhead.
+  - id: tools_over_guesses
+    tasks:
+      - coding
+      - debugging
+      - agentic_execution
+    instruction: Prefer tool results over hallucinated file contents, git state, or command output.
+  - id: research_funnel
+    tasks:
+      - research
+      - deep_research
+    instruction: Search and extract cheaply, synthesize cheaply, then use premium reasoning only for conflicting evidence or high-value conclusions.
+  - id: local_first
+    tasks:
+      - classification
+      - summarization
+      - extraction
+      - translation
+      - casual
+    instruction: Prefer local or offline inference for privacy-sensitive, offline, or trivial work.
+  - id: confirm_destructive
+    tasks:
+      - agentic_execution
+    instruction: Require confirmation for destructive actions. Keep diffs visible. Do not run dangerous shell commands silently.
+  - id: one_agent_default
+    tasks:
+      - all
+    instruction: Default to one agent. Parallel work only when independent workstreams reduce total effort.
+  - id: stop_when_done
+    tasks:
+      - all
+    instruction: Stop when the requested slice is done. Do not keep calling models to polish finished work.
+  - id: premium_for_uncertainty
+    tasks:
+      - architecture
+      - debugging
+      - research
+      - deep_research
+    instruction: Use premium reasoning only when architecture is ambiguous, verification failed, or sources conflict.
+  - id: cache_research
+    tasks:
+      - research
+      - deep_research
+      - comparison
+    instruction: Reuse cached research for the same question. Do not rerun identical searches.
+  - id: no_whole_repo
+    tasks:
+      - coding
+      - debugging
+      - refactoring
+      - architecture
+    instruction: Do not send the entire repository. Score file relevance and send the needed slice.

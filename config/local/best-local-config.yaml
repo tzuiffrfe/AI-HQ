@@ -1,0 +1,65 @@
+schema: best-local-config-1
+generated_at: '2026-08-15T07:50:25Z'
+hardware:
+  cpu: AMD Ryzen 5 5600G with Radeon Graphics
+  ram_gb: 13.9
+  threads: 12
+  acceleration: vulkan
+architecture:
+  strategy: sequential_load
+  resident: muse
+  load_policy: one model warm at a time; mmap GGUF from data/local-models
+  runtime: llamacpp
+  unsloth_role: install pending — use llamacpp primary
+routing:
+  resident: muse
+  coding_model: qwen
+  lightweight_model: muse
+  role_split: Muse for classify/summarize; Qwen for coding/reasoning
+context_policy:
+  simple: 512
+  medium: 1024
+  complex: 2048
+models:
+  qwen:
+    runtime: llamacpp
+    provider: local-llamacpp
+    quantization: IQ2_XXS
+    threads: 8
+    context: 512
+    offload: 0
+    port: 8080
+    gguf: Qwen3.8-27B-UD-IQ2_XXS.gguf
+    served_model: qwen3.8-local
+    temperature: 0.7
+    memory_gb: 9.01
+    ttft_ms: 8964.2
+    tok_s: 1.084
+    speed_class: UNUSABLE
+    reasoning: IQ2_XXS is the only quant that fits 15GB RAM with KV headroom
+  muse:
+    runtime: llamacpp
+    provider: local-llamacpp
+    quantization: IQ2_XXS
+    threads: 6
+    context: 256
+    offload: 0
+    port: 8081
+    gguf: Muse-Glimmer-30B-UD-IQ2_XXS.gguf
+    served_model: muse-glimmer-local
+    temperature: 0.7
+    memory_gb: 10.75
+    ttft_ms: 6033.7
+    tok_s: 2.046
+    speed_class: SLOW_BUT_USEFUL
+    reasoning: Sequential load after Qwen; agent/lightweight tasks
+unsloth:
+  installed: false
+  running: false
+  endpoint: http://127.0.0.1:8001
+  role: orchestration and model hub when installed
+  tool_mode: openai_compat
+speed_thresholds:
+  INTERACTIVE: 8
+  ACCEPTABLE: 4
+  SLOW_BUT_USEFUL: 1.5

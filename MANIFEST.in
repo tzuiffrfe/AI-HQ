@@ -1,0 +1,9 @@
+recursive-include config *.yaml
+recursive-include providers *.json
+recursive-include models *.json
+recursive-include hq *
+include orchestrator/ai_router.py
+include orchestrator/config.json
+include LICENSE
+include README.md
+include CHANGELOG.md

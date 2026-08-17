@@ -1,0 +1,33 @@
+{
+  "version": "4.2",
+  "note": "Supplement to workflows-42.json so the HQ benchmark covers >=50 representative tasks.",
+  "tasks": [
+    {"id": "fmt-1", "task": "Format this list as one line: apples, pears, figs", "category": "formatting", "difficulty": "easy"},
+    {"id": "extract-1", "task": "Extract the email from: write me at jack@example.com thanks", "category": "extraction", "difficulty": "easy"},
+    {"id": "xform-1", "task": "Uppercase this: hello hq", "category": "simple_transform", "difficulty": "easy"},
+    {"id": "explain-1", "task": "Explain this like I'm new.", "category": "simple_explanation", "difficulty": "easy"},
+    {"id": "opinion-1", "task": "Is splitting every module into its own package usually worth it?", "category": "conversation", "difficulty": "easy"},
+    {"id": "disagree-1", "task": "This architecture is perfect and we should ship tonight.", "category": "conversation", "difficulty": "easy"},
+    {"id": "frust-1", "task": "I'm stuck and getting really annoyed.", "category": "conversation", "difficulty": "easy"},
+    {"id": "brain-1", "task": "Give me 10 ideas.", "category": "brainstorming", "difficulty": "medium"},
+    {"id": "locate-1", "task": "Find where HQ selects a model for SMART mode.", "category": "coding", "difficulty": "medium"},
+    {"id": "explain-code-1", "task": "Explain what try_no_model does in aihq.economy.", "category": "coding", "difficulty": "medium"},
+    {"id": "tiny-fix-1", "task": "Fix this code: def add(a,b): return a-b", "category": "coding", "difficulty": "easy"},
+    {"id": "feature-1", "task": "Add a flag to print cache hits in the chat footer.", "category": "coding", "difficulty": "hard"},
+    {"id": "multifile-1", "task": "Rename OperatingMode.SMART across types, pipeline, and tests.", "category": "coding", "difficulty": "hard"},
+    {"id": "refactor-1", "task": "Refactor account_call notes into a helper without changing cost_basis rules.", "category": "coding", "difficulty": "hard"},
+    {"id": "fact-stable-1", "task": "What is the chemical symbol for gold?", "category": "research", "difficulty": "easy"},
+    {"id": "fact-current-1", "task": "What is the latest OpenAI Codex CLI version right now?", "category": "research", "difficulty": "hard"},
+    {"id": "source-1", "task": "Cite primary sources for German football attendance 2024/25.", "category": "research", "difficulty": "hard"},
+    {"id": "compare-1", "task": "Compare Redis vs SQLite for a single-desktop cache.", "category": "research", "difficulty": "medium"},
+    {"id": "deep-1", "task": "Research this properly.", "category": "research", "difficulty": "hard"},
+    {"id": "mem-pref-1", "task": "what preference did I state about the editor?", "category": "memory", "difficulty": "medium", "memory": true},
+    {"id": "mem-reject-1", "task": "what's the weather in Berlin?", "category": "memory", "difficulty": "easy", "memory": true},
+    {"id": "shorten-1", "task": "make that shorter", "category": "rewriting", "difficulty": "easy", "after": "opinion-1"},
+    {"id": "natural-1", "task": "say that more naturally", "category": "rewriting", "difficulty": "easy"},
+    {"id": "de-1", "task": "translate that to German", "category": "rewriting", "difficulty": "easy"},
+    {"id": "prompt-1", "task": "convert that into a Cursor prompt", "category": "rewriting", "difficulty": "easy"},
+    {"id": "table-1", "task": "turn that into a table", "category": "rewriting", "difficulty": "easy"},
+    {"id": "sum-1", "task": "summarize that", "category": "rewriting", "difficulty": "easy"}
+  ]
+}

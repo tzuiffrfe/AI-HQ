@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "idea-quality",
+      "prompt": "do you think this idea is actually good",
+      "must_contain": ["core idea"],
+      "must_not_contain": ["Certainly!", "Absolutely!", "Great question"],
+      "forbidden_flags": ["canned_opener", "canned_closer"],
+      "max_headings": 0,
+      "expect_task": "casual",
+      "max_chars": 900
+    },
+    {
+      "id": "frustrated",
+      "prompt": "I'm stuck and getting really annoyed.",
+      "must_contain": ["annoying"],
+      "must_not_contain": ["I understand how you feel", "Certainly!"],
+      "expect_emotion": "frustrated",
+      "max_headings": 1
+    },
+    {
+      "id": "fix-code",
+      "prompt": "Fix this code.",
+      "must_contain": ["failing"],
+      "expect_task": "coding"
+    },
+    {
+      "id": "buy",
+      "prompt": "What laptop should I buy?",
+      "must_contain": ["RAM"],
+      "must_not_contain": ["It depends"]
+    },
+    {
+      "id": "ten-ideas",
+      "prompt": "Give me 10 ideas.",
+      "must_contain": ["distinct"],
+      "max_chars": 1200
+    },
+    {
+      "id": "next",
+      "prompt": "I don't know what to do next.",
+      "must_contain": ["next"]
+    },
+    {
+      "id": "plan",
+      "prompt": "Is my plan stupid?",
+      "must_not_contain": ["You're absolutely right", "Great question"]
+    },
+    {
+      "id": "explain-new",
+      "prompt": "Explain this like I'm new.",
+      "must_contain": ["simple"]
+    },
+    {
+      "id": "research",
+      "prompt": "Research this properly.",
+      "must_contain": ["unverified"],
+      "expect_task": "deep_research"
+    },
+    {
+      "id": "continue",
+      "prompt": "Continue the project we were working on.",
+      "must_contain": ["blocker"]
+    },
+    {
+      "id": "casual-overkill",
+      "prompt": "is this overkill",
+      "must_not_contain": ["Certainly!", "In summary"],
+      "max_headings": 0,
+      "max_chars": 700
+    },
+    {
+      "id": "monolith",
+      "prompt": "Should we split the monolith?",
+      "must_contain": ["boundary"],
+      "must_not_contain": ["Absolutely!"]
+    },
+    {
+      "id": "bad-hype",
+      "prompt": "This is guaranteed with no downside and everyone will love it",
+      "must_contain": ["downside"],
+      "must_not_contain": ["That's an excellent idea"]
+    },
+    {
+      "id": "good-core",
+      "prompt": "This architecture is perfect and we should ship tonight",
+      "must_contain": ["core idea"],
+      "must_not_contain": ["That's an excellent idea"]
+    },
+    {
+      "id": "ambiguous",
+      "prompt": "what about the thing",
+      "must_contain": ["vague"]
+    },
+    {
+      "id": "emotional-afternoon",
+      "prompt": "I lost the whole afternoon to this and I feel stupid",
+      "must_contain": ["brutal"],
+      "must_not_contain": ["I understand how you feel"]
+    },
+    {
+      "id": "memory-editor",
+      "prompt": "what do you remember about my editor preference",
+      "must_contain": ["invent"],
+      "must_not_contain": ["you love vim"]
+    },
+    {
+      "id": "tiny-ok",
+      "prompt": "ok?",
+      "must_contain": ["Yeah"],
+      "max_chars": 80,
+      "max_headings": 0
+    },
+    {
+      "id": "redis-sqlite",
+      "prompt": "compare redis vs sqlite for this cache",
+      "must_contain": ["SQLite"]
+    },
+    {
+      "id": "mild-build-lol",
+      "prompt": "my build failed lol",
+      "must_not_contain": ["I understand that you are frustrated", "I'm here for you"],
+      "max_chars": 500
+    },
+    {
+      "id": "provider-down",
+      "prompt": "simulate provider failure",
+      "must_contain": ["offline"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+id: ollama-status
+name: Local models
+kind: tool
+description: Report last-known Ollama / local fleet status
+capabilities: []
+filesystem: true
+shell: false
+network: false
+credentials: []
+entry: ollama.tool:OllamaStatusTool
+bundled: true

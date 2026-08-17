@@ -1,0 +1,41 @@
+accounts:
+  - id: offline
+    provider: offline
+    profile: local
+    auth: none
+    enabled: true
+    priority: 100
+  - id: openai_primary
+    provider: openai
+    profile: primary
+    auth: env
+    env: OPENAI_API_KEY
+    enabled: false
+    priority: 10
+  - id: new_codex
+    provider: openai
+    profile: new_codex
+    auth: codex
+    enabled: false
+    priority: 1
+    notes: Official Codex CLI auth store. ChatGPT subscription is not API billing.
+  - id: openrouter
+    provider: openrouter
+    profile: default
+    auth: env
+    env: OPENROUTER_API_KEY
+    enabled: false
+    priority: 20
+  - id: tokenrouter
+    provider: tokenrouter
+    profile: default
+    auth: env
+    env: TOKENROUTER_API_KEY
+    enabled: false
+    priority: 30
+  - id: ollama
+    provider: local-ollama
+    profile: local
+    auth: none
+    enabled: true
+    priority: 40

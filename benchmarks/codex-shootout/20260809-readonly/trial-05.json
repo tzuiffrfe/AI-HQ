@@ -1,0 +1,19 @@
+{
+  "trial": 5,
+  "label": "LUNA_MAX",
+  "model": "gpt-5.6-luna",
+  "reasoningEffort": "xhigh",
+  "task": "SIMULATION_REASONING",
+  "fixture": "simulation",
+  "status": "TIMEOUT",
+  "success": false,
+  "latencyMs": 120124.4,
+  "usage": {},
+  "toolCalls": 0,
+  "failedToolCalls": 0,
+  "changedFiles": [],
+  "finalMessage": "",
+  "error": "TIMEOUT",
+  "eventsObserved": 0,
+  "workdir": "benchmarks\\codex-shootout\\20260809-readonly\\05-luna_max-simulation_reasoning"
+}

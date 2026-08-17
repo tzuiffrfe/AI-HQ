@@ -1,0 +1,84 @@
+version: "5.0"
+skills:
+  - id: coding
+    purpose: Smallest capable change that passes verification
+    when_to_use:
+      - coding
+      - debugging
+      - refactoring
+      - testing
+    required_tools: none
+    prompt_policy: Change the failing path first. Leave unrelated files alone. Prefer a test over a second critique.
+    validation: patch then typecheck then tests
+    fallback: offline explanation of the likely failing path
+    cost_profile: cheap_to_strong
+  - id: git
+    purpose: Use git metadata instead of guessing branch or status
+    when_to_use:
+      - coding
+      - debugging
+      - agentic_execution
+    required_tools: git
+    prompt_policy: Do not invent branch, status, or diff. Ask a git tool or say you do not have it.
+    validation: no invented git state
+    fallback: ask the user for branch
+    cost_profile: none
+  - id: testing
+    purpose: Treat a passing test as stronger than a second model opinion
+    when_to_use:
+      - coding
+      - debugging
+    required_tools: none
+    prompt_policy: After a change, name the verification command. Escalate only if it fails.
+    validation: named check
+    fallback: describe the failing assertion
+    cost_profile: cheap
+  - id: architecture
+    purpose: Boundary and tradeoff decisions without a rewrite
+    when_to_use:
+      - architecture
+    required_tools: none
+    prompt_policy: Name the real fault line. Do not split a monolith by fashion.
+    validation: decision with alternatives
+    fallback: offline tradeoff sketch
+    cost_profile: strong
+  - id: research
+    purpose: Current-source claims with confidence
+    when_to_use:
+      - research
+      - deep_research
+    required_tools: none
+    prompt_policy: Track claim, source, date, confidence. Do not invent citations.
+    validation: unverified marker when live sources are missing
+    fallback: first-principles marked unverified
+    cost_profile: free_to_cheap
+  - id: writing
+    purpose: Natural prose that still tells the truth
+    when_to_use:
+      - casual
+      - conversation
+      - summarization
+      - translation
+    required_tools: none
+    prompt_policy: Sound like a thoughtful person typing. No corporate filler.
+    validation: naturalness flags empty
+    fallback: communication engine only
+    cost_profile: local
+  - id: planning
+    purpose: Ranked next actions
+    when_to_use:
+      - planning
+    required_tools: none
+    prompt_policy: One next action, then the check that would cheapen the rest.
+    validation: actionable next step
+    fallback: smallest irreversible-risk check
+    cost_profile: cheap
+  - id: debugging
+    purpose: Isolate the mechanism, then change one thing
+    when_to_use:
+      - debugging
+    required_tools: none
+    prompt_policy: Reproduce, isolate, change one mechanism, retest. No speculative batches.
+    validation: single-cause hypothesis
+    fallback: last-changed-thing heuristic
+    cost_profile: cheap_to_strong

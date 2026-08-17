@@ -1,0 +1,39 @@
+version: "5.0"
+plugins:
+  - id: git-tools
+    name: Git tools
+    kind: tool
+    description: Read-only git status, branch, and recent commits
+    capabilities:
+      - filesystem
+      - shell
+    filesystem: true
+    shell: true
+    network: false
+    credentials: []
+    entry: git.tool:GitStatusTool
+    bundled: true
+  - id: ollama-status
+    name: Local models
+    kind: tool
+    description: Report last-known Ollama / local fleet status
+    capabilities: []
+    filesystem: true
+    shell: false
+    network: false
+    credentials: []
+    entry: ollama.tool:OllamaStatusTool
+    bundled: true
+  - id: core-routing
+    name: Core routing
+    kind: policy
+    description: Built-in routing, skills, and economy (always on; not a loadable plugin)
+    capabilities: []
+    bundled: true
+  - id: example-uppercase
+    name: Example uppercase tool
+    kind: tool
+    description: Contributor stub. Handles lines that start with uppercase:
+    capabilities: []
+    entry: example_tool:ExampleUppercaseTool
+    bundled: true

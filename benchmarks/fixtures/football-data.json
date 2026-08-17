@@ -1,0 +1,10 @@
+{
+  "id": "football-data",
+  "taskClass": "football-data-integrity",
+  "route": "research",
+  "prompt": "Normalize the representative squad/transfer row, preserve provenance, and report what is known versus unknown without inventing a current transfer.",
+  "rubric": ["player identity", "effective date", "sourceId", "status", "confidence", "no invented facts"],
+  "fixtureDir": "benchmarks/fixture-repos/football",
+  "contextFiles": ["transfers.json", "source-index.json", "README.md"],
+  "contextPolicy": "Fixture data only; the source index is evidence, not permission to browse or claim live facts."
+}

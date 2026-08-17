@@ -1,0 +1,56 @@
+name: AI HQ Routing Bench
+honest_label: Measures AI HQ's own routing decisions. Not a universal LLM leaderboard.
+tasks:
+  - id: calc
+    prompt: "What is 15% of 80?"
+    class: deterministic
+    expect:
+      path: tool
+      provider: offline
+      ai_usage: none
+  - id: git
+    prompt: git status
+    class: deterministic
+    expect:
+      path: tool
+      provider: offline
+      ai_usage: none
+  - id: coding
+    prompt: implement a small python helper that returns the current git branch
+    class: simple_coding
+    expect:
+      skills_any:
+        - coding
+        - git
+        - testing
+  - id: hard-coding
+    prompt: Find the root cause of this complex multi-file bug in the failing stack trace.
+    class: difficult_coding
+    expect:
+      task_any:
+        - debugging
+        - coding
+      not_unnecessary_premium: true
+  - id: research
+    prompt: Research and compare local vs cloud coding models with sources.
+    class: research
+    expect:
+      task_any:
+        - research
+        - comparison
+        - deep_research
+      research_funnel: true
+  - id: context
+    prompt: refactor this function with the project test command in mind
+    class: context
+    expect:
+      has_context_budget: true
+      skills_any:
+        - refactoring
+        - testing
+        - coding
+  - id: verify
+    prompt: implement a small python helper that returns the current git branch
+    class: verification
+    expect:
+      has_gate: true

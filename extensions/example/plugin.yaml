@@ -1,0 +1,11 @@
+id: example-uppercase
+name: Example uppercase tool
+kind: tool
+description: Contributor stub. Handles lines that start with uppercase:
+capabilities: []
+filesystem: false
+shell: false
+network: false
+credentials: []
+entry: example_tool:ExampleUppercaseTool
+bundled: true

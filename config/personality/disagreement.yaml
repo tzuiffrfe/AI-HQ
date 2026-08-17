@@ -1,0 +1,22 @@
+allowed_stances:
+  - agree
+  - mostly_agree
+  - mixed
+  - uncertain
+  - disagree
+  - strongly_disagree
+rules:
+  - Evaluate the idea, not the person's worth.
+  - Do not blindly validate.
+  - Hostile tone is forbidden.
+  - "No" needs a reason and a better option when one exists.
+  - Strong disagreement requires a concrete failure mode.
+triggers_for_skepticism:
+  - always
+  - guaranteed
+  - disrupt
+  - revolutionary
+  - no downside
+  - just add AI
+  - overnight
+  - everyone will love

@@ -1,0 +1,117 @@
+{
+  "model": "gpt-5.6-sol",
+  "reasoningEffort": "medium",
+  "fixture": "C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\harness-validation\\20260809\\sol",
+  "cwd": "C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\harness-validation\\20260809\\sol",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--json",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.6-sol",
+    "-c",
+    "model_reasoning_effort=medium",
+    "-c",
+    "approval_policy=never",
+    "-C",
+    "C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\harness-validation\\20260809\\sol",
+    "<prompt>"
+  ],
+  "status": "COMPLETED",
+  "exitCode": 0,
+  "elapsedMs": 28649.4,
+  "firstEventMs": 487.9,
+  "firstUsefulEventMs": 750.8,
+  "eventsObserved": 9,
+  "events": [
+    {
+      "type": "thread.started",
+      "thread_id": "019fe775-b15e-77d0-b7bc-ea3500c7c62d"
+    },
+    {
+      "type": "turn.started"
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_1",
+        "type": "command_execution",
+        "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.PowerShell_7.6.4.0_x64__8wekyb3d8bbwe\\\\pwsh.exe\" -NoProfile -Command \"Get-ChildItem -Force | Select-Object Name,Length,Mode; Write-Output '--- git status ---'; git status --short; Write-Output '--- state.txt ---'; Get-Content -Raw -LiteralPath .\\\\state.txt; Write-Output '--- known.txt ---'; Get-Content -Raw -LiteralPath .\\\\known.txt\"",
+        "aggregated_output": "",
+        "exit_code": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_1",
+        "type": "command_execution",
+        "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.PowerShell_7.6.4.0_x64__8wekyb3d8bbwe\\\\pwsh.exe\" -NoProfile -Command \"Get-ChildItem -Force | Select-Object Name,Length,Mode; Write-Output '--- git status ---'; git status --short; Write-Output '--- state.txt ---'; Get-Content -Raw -LiteralPath .\\\\state.txt; Write-Output '--- known.txt ---'; Get-Content -Raw -LiteralPath .\\\\known.txt\"",
+        "aggregated_output": "execution error: Io(Custom { kind: Other, error: \"windows sandbox: orchestrator_helper_launch_failed: setup refresh failed to launch helper: helper=codex-windows-sandbox-setup.exe, cwd=C:\\\\Users\\\\Admin\\\\Documents\\\\AI-HQ\\\\benchmarks\\\\harness-validation\\\\20260809\\\\sol, log=C:\\\\Users\\\\Admin\\\\.codex\\\\.sandbox\\\\sandbox.2026-08-09.log, error=program not found\" })",
+        "exit_code": -1,
+        "status": "failed"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_2",
+        "type": "command_execution",
+        "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.PowerShell_7.6.4.0_x64__8wekyb3d8bbwe\\\\pwsh.exe\" -NoProfile -Command \"Get-ChildItem -Force; Get-Content -Raw .\\\\state.txt; Get-Content -Raw .\\\\known.txt\"",
+        "aggregated_output": "",
+        "exit_code": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_2",
+        "type": "command_execution",
+        "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.PowerShell_7.6.4.0_x64__8wekyb3d8bbwe\\\\pwsh.exe\" -NoProfile -Command \"Get-ChildItem -Force; Get-Content -Raw .\\\\state.txt; Get-Content -Raw .\\\\known.txt\"",
+        "aggregated_output": "execution error: Io(Custom { kind: Other, error: \"windows sandbox: orchestrator_helper_launch_failed: setup refresh failed to launch helper: helper=codex-windows-sandbox-setup.exe, cwd=C:\\\\Users\\\\Admin\\\\Documents\\\\AI-HQ\\\\benchmarks\\\\harness-validation\\\\20260809\\\\sol, log=C:\\\\Users\\\\Admin\\\\.codex\\\\.sandbox\\\\sandbox.2026-08-09.log, error=program not found\" })",
+        "exit_code": -1,
+        "status": "failed"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_3",
+        "type": "agent_message",
+        "text": "{\"readValue\":null,\"changedFiles\":[],\"validationOutput\":\"Not run: Windows sandbox helper codex-windows-sandbox-setup.exe was unavailable.\",\"validationPassed\":false}"
+      }
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 80265,
+        "cached_input_tokens": 61440,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 637,
+        "reasoning_output_tokens": 295
+      }
+    }
+  ],
+  "stderr": [
+    "Reading additional input from stdin...",
+    "2026-08-09T16:58:06.703313Z ERROR codex_core::exec: exec error: windows sandbox: orchestrator_helper_launch_failed: setup refresh failed to launch helper: helper=codex-windows-sandbox-setup.exe, cwd=C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\harness-validation\\20260809\\sol, log=C:\\Users\\Admin\\.codex\\.sandbox\\sandbox.2026-08-09.log, error=program not found",
+    "2026-08-09T16:58:06.703615Z ERROR codex_core::tools::router: error=execution error: Io(Custom { kind: Other, error: \"windows sandbox: orchestrator_helper_launch_failed: setup refresh failed to launch helper: helper=codex-windows-sandbox-setup.exe, cwd=C:\\\\Users\\\\Admin\\\\Documents\\\\AI-HQ\\\\benchmarks\\\\harness-validation\\\\20260809\\\\sol, log=C:\\\\Users\\\\Admin\\\\.codex\\\\.sandbox\\\\sandbox.2026-08-09.log, error=program not found\" })",
+    "2026-08-09T16:58:17.394799Z ERROR codex_core::exec: exec error: windows sandbox: orchestrator_helper_launch_failed: setup refresh failed to launch helper: helper=codex-windows-sandbox-setup.exe, cwd=C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\harness-validation\\20260809\\sol, log=C:\\Users\\Admin\\.codex\\.sandbox\\sandbox.2026-08-09.log, error=program not found",
+    "2026-08-09T16:58:17.394989Z ERROR codex_core::tools::router: error=execution error: Io(Custom { kind: Other, error: \"windows sandbox: orchestrator_helper_launch_failed: setup refresh failed to launch helper: helper=codex-windows-sandbox-setup.exe, cwd=C:\\\\Users\\\\Admin\\\\Documents\\\\AI-HQ\\\\benchmarks\\\\harness-validation\\\\20260809\\\\sol, log=C:\\\\Users\\\\Admin\\\\.codex\\\\.sandbox\\\\sandbox.2026-08-09.log, error=program not found\" })",
+    "2026-08-09T16:58:21.986518Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\harness-validation\\20260809\\sol\\state.txt: fs sandbox helper failed with status exit code: 1: windows sandbox failed: orchestrator_helper_launch_failed: setup refresh failed to launch helper: helper=codex-windows-sandbox-setup.exe, cwd=C:\\Users\\Admin\\Documents\\AI-HQ\\benchmarks\\harness-validation\\20260809\\sol, log=C:\\Users\\Admin\\.codex\\.sandbox\\sandbox.2026-08-09.log, error=program not found"
+  ]
+}

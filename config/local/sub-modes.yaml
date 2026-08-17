@@ -1,0 +1,87 @@
+schema: local-sub-modes-1
+# Measured configuration presets — not aliases. Values updated by `aihq qwen optimize` / `aihq muse optimize`.
+
+modes:
+  qwen_fast:
+    threads: 6
+    context: 512
+    batch: 512
+    ubatch: 512
+    reasoning_effort: low
+    enable_thinking: false
+    max_tokens: 256
+    temperature: 0.6
+  qwen_quality:
+    threads: 8
+    context: 1024
+    batch: 512
+    ubatch: 512
+    reasoning_effort: medium
+    enable_thinking: true
+    max_tokens: 512
+    temperature: 0.7
+  qwen_reasoning:
+    threads: 8
+    context: 1536
+    batch: 512
+    ubatch: 256
+    reasoning_effort: xhigh
+    enable_thinking: true
+    preserve_thinking: false
+    max_tokens: 768
+    temperature: 0.5
+  qwen_coding:
+    threads: 8
+    context: 1024
+    batch: 512
+    ubatch: 512
+    reasoning_effort: medium
+    enable_thinking: true
+    max_tokens: 768
+    temperature: 0.3
+  qwen_agent:
+    threads: 8
+    context: 1536
+    batch: 1024
+    ubatch: 512
+    reasoning_effort: medium
+    enable_thinking: true
+    preserve_thinking: true
+    max_tokens: 1024
+    temperature: 0.5
+  muse_fast:
+    threads: 6
+    context: 384
+    batch: 512
+    ubatch: 512
+    enable_thinking: false
+    max_tokens: 128
+    temperature: 0.6
+  muse_balanced:
+    threads: 6
+    context: 512
+    batch: 512
+    ubatch: 512
+    enable_thinking: false
+    max_tokens: 384
+    temperature: 0.7
+  muse_agent:
+    threads: 6
+    context: 768
+    batch: 512
+    ubatch: 512
+    enable_thinking: true
+    max_tokens: 512
+    temperature: 0.6
+  muse_summary:
+    threads: 6
+    context: 384
+    batch: 256
+    ubatch: 256
+    enable_thinking: false
+    max_tokens: 160
+    temperature: 0.5
+
+aliases:
+  fast: muse_fast
+  quality: qwen_quality

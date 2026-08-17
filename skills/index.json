@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "canonicalRoot": "C:/Users/Admin/Documents/AI-HQ/skills",
+  "lazy": true,
+  "reuseExisting": {
+    "repo-scout": ["C:/Users/Admin/.codex/skills/repo-scout", "C:/Users/Admin/.agents/skills/repo-scout"],
+    "research-provenance": ["C:/Users/Admin/.codex/skills/research-provenance", "C:/Users/Admin/.agents/skills/research-provenance"],
+    "godot": ["C:/Users/Admin/.agents/skills/godot-code-review", "C:/Users/Admin/.agents/skills/godot-debugging", "C:/Users/Admin/.agents/skills/godot-testing"],
+    "ui-quality": ["C:/Users/Admin/.agents/skills/review-ui", "C:/Users/Admin/.agents/skills/taste-ui-direction"],
+    "root-cause-debug": ["C:/Users/Admin/.agents/skills/superpowers-systematic-debugging"],
+    "technical-writing": ["C:/Users/Admin/.agents/skills/technical-writing"]
+  },
+  "canonicalSkills": ["model-router", "provider-health", "quota-aware-routing", "root-cause-debug", "diff-review", "test-router", "context-budget", "simulation-calibration", "football-data-provenance", "ui-quality", "godot", "typescript", "data-integrity", "secure-change-review", "release-gate", "requirements-normalizer", "technical-writing", "benchmark-analysis"],
+  "adapters": {
+    "codex": "Use the canonical root through a reviewed symlink/copy into ~/.codex/skills; do not auto-mutate the home store.",
+    "opencode": "Point skills[] at this directory or expose it through an .agents/skills compatibility path.",
+    "cline": "Configure the same directory as the Cline skills source; keep loading on-demand.",
+    "cursor": "No unsupported injection. Keep Cursor interactive and use the route/skill names as handoff metadata."
+  }
+}

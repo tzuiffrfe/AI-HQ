@@ -1,0 +1,174 @@
+{
+  "asOf": "2026-08-09T12:10:38Z",
+  "maxCandidates": 24,
+  "candidates": [
+    {
+      "provider": "opencode",
+      "model": "deepseek-v4-flash-free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_AND_CLIENT_CALLABLE",
+      "benchmarkEligible": true
+    },
+    {
+      "provider": "opencode",
+      "model": "mimo-v2.5-free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_AND_CLIENT_CALLABLE",
+      "benchmarkEligible": true
+    },
+    {
+      "provider": "opencode",
+      "model": "ling-3.0-flash-free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_AND_CLIENT_CALLABLE",
+      "benchmarkEligible": true
+    },
+    {
+      "provider": "opencode",
+      "model": "ling-3.0-tiny-free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_AND_CLIENT_CALLABLE",
+      "benchmarkEligible": true
+    },
+    {
+      "provider": "opencode",
+      "model": "nemotron-3-ultra-free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_AND_CLIENT_CALLABLE",
+      "benchmarkEligible": true
+    },
+    {
+      "provider": "opencode",
+      "model": "north-mini-code-free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_AND_CLIENT_CALLABLE",
+      "benchmarkEligible": true
+    },
+    {
+      "provider": "opencode",
+      "model": "laguna-s-2.1-free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_AND_CLIENT_CALLABLE",
+      "benchmarkEligible": true
+    },
+    {
+      "provider": "opencode",
+      "model": "longcat-2.0-free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_AND_CLIENT_CALLABLE",
+      "benchmarkEligible": true
+    },
+    {
+      "provider": "openrouter",
+      "model": "inclusionai/ling-3.0-tiny:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "poolside/laguna-s-2.1:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "poolside/laguna-xs-2.1:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "cohere/north-mini-code:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-content-safety:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "google/gemma-4-31b-it:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "google/lyria-3-pro-preview",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "google/lyria-3-clip-preview",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-30b-a3b:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-nano-12b-v2-vl:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-nano-9b-v2:free",
+      "free": true,
+      "catalogEvidence": "LIVE_CATALOG_ONLY; AUTH_UNVERIFIED",
+      "benchmarkEligible": false
+    }
+  ]
+}

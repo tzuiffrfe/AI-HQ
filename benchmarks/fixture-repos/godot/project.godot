@@ -1,0 +1,4 @@
+[application]
+config/name="BenchmarkGame"
+[display]
+window/size/viewport_width=640

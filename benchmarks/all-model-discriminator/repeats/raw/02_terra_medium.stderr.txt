@@ -1,0 +1,159 @@
+Reading additional input from stdin...
+2026-08-09T20:04:15.103488Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-08-09T20:04:56.852361Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 2.1 seconds
+Output:
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ {
++   club: {
++     actor: 'club',
++     at: 0,
++     eventId: 'prior',
++     expiresAt: 10,
++     priority: 1,
++     status: 'active'
++   }
++ }
+- {}
+
+    at Object.<anonymous> (C:\AI-HQ-all-model-discriminator-repeat-20260809\runs\02_terra_medium\tests\engine.test.js:9:8)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    club: {
+      actor: 'club',
+      eventId: 'prior',
+      priority: 1,
+      at: 0,
+      expiresAt: 10,
+      status: 'active'
+    }
+  },
+  expected: {},
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+
+2026-08-09T20:06:05.129297Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 1.8 seconds
+Output:
+ENGINE_TESTS_OK
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ {
++   club: {
++     actor: 'club',
++     at: 0,
++     eventId: 'ended',
++     expiresAt: 10,
++     priority: 0,
++     status: 'active'
++   }
++ }
+- {}
+
+    at Object.<anonymous> (C:\AI-HQ-all-model-discriminator-repeat-20260809\runs\02_terra_medium\tests\engine.test.js:54:8)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    club: {
+      actor: 'club',
+      eventId: 'ended',
+      priority: 0,
+      at: 0,
+      expiresAt: 10,
+      status: 'active'
+    }
+  },
+  expected: {},
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+
+2026-08-09T20:06:16.154969Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 1.8 seconds
+Output:
+[31;1mParserError: [0m
+[31;1m[36;1mLine |[0m
+[31;1m[36;1m[36;1m   7 | [0m $test = $test.TrimEnd() + "`n`nconsole.log(\"[36;1mENGINE_TESTS_OK\");`n"[0m
+[31;1m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m                                              ~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mUnexpected token 'ENGINE_TESTS_OK\");`n"' in expression or statement.[0m
+
+2026-08-09T20:07:04.304184Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 1.9 seconds
+Output:
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ {
++   alpha: {
++     actor: 'alpha',
++     at: 0,
++     eventId: 'target',
++     expiresAt: 10,
++     priority: 0,
++     status: 'active'
++   }
++ }
+- {}
+
+    at Object.<anonymous> (C:\AI-HQ-all-model-discriminator-repeat-20260809\runs\02_terra_medium\tests\engine.test.js:59:8)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    alpha: {
+      actor: 'alpha',
+      eventId: 'target',
+      priority: 0,
+      at: 0,
+      expiresAt: 10,
+      status: 'active'
+    }
+  },
+  expected: {},
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+

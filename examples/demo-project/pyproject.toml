@@ -1,0 +1,4 @@
+[project]
+name = "aihq-demo-project"
+version = "0.0.0"
+description = "Synthetic AI HQ example project (DEMO DATA)"

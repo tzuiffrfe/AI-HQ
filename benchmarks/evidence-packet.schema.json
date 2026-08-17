@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI-HQ free scout evidence packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task", "relevantPaths", "relevantSymbols", "exactEvidence", "tests", "observedState", "hypotheses", "uncertainty"],
+  "properties": {
+    "task": {"type": "string"},
+    "relevantPaths": {"type": "array", "items": {"type": "string"}},
+    "relevantSymbols": {"type": "array", "items": {"type": "string"}},
+    "exactEvidence": {"type": "array", "items": {"type": "string"}},
+    "tests": {"type": "array", "items": {"type": "string"}},
+    "observedState": {"type": "array", "items": {"type": "string"}},
+    "hypotheses": {"type": "array", "items": {"type": "string"}},
+    "uncertainty": {"type": "array", "items": {"type": "string"}}
+  }
+}

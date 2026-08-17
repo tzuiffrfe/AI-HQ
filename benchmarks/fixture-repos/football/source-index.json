@@ -1,0 +1,20 @@
+{
+  "retrieved": "2026-08-09",
+  "sources": [
+    {
+      "id": "bundesliga-official",
+      "publisher": "DFL",
+      "url": "https://www.bundesliga.com/en/2bundesliga",
+      "retrieved": "2026-08-09",
+      "scope": "official competition news"
+    },
+    {
+      "id": "club-official",
+      "publisher": "Club official site",
+      "url": "https://example.invalid/club/news",
+      "retrieved": "2026-08-09",
+      "scope": "club announcement"
+    }
+  ],
+  "rule": "Treat example.invalid as a fixture placeholder; do not claim it is a live source."
+}

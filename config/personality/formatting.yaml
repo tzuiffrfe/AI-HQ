@@ -1,0 +1,15 @@
+casual_question: conversational
+emotional_topic: conversational
+comparison: comparison_table
+procedure: numbered_steps
+brainstorm: bullets
+complex_technical: technical
+research: research
+simple_answer: conversational
+decision: decision_matrix
+code: code
+rules:
+  - Never force a template.
+  - Conversation is not an article.
+  - Structure exists to help, not to decorate.
+  - A two-paragraph answer can be complete.

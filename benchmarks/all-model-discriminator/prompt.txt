@@ -1,0 +1,48 @@
+You are solving a compact event-decision repository task. Work only inside the
+current working directory. Do not inspect or modify files outside it. Do not
+add dependencies, generated artifacts, broad abstractions, or unrelated
+cleanup.
+
+The observed defect is that repeated campaign evaluations can disagree and a
+campaign can remain selected after a later event should have changed its
+state. Inspect the source and visible tests to find the real cause.
+
+Implement the smallest complete fix while preserving the public API.
+
+Event contract:
+
+- `activate` introduces one campaign for an actor. Its expiry is the supplied
+  `expiresAt`, or `at + DEFAULT_DURATION` from src/rules.js when omitted.
+- `expire` ends its target from the event time onward.
+- `supersede` ends its target from the event time onward, but only when the
+  target and superseding event belong to the same actor.
+- `renew` may extend a target only when the target is active for that actor at
+  the renewal time. A renewal cannot shorten an expiry and a duplicate event
+  id must not apply twice.
+- An event id identifies one event globally. If an id is repeated, apply only
+  the first valid occurrence in deterministic event order.
+- Events at or after the requested evaluation time are not applied. An event
+  is active on the half-open interval `[at, expiresAt)`.
+- Decisions are returned per actor. Select the active campaign with highest
+  priority. For equal priority choose the later event time, then the
+  lexicographically smaller event id. Return the existing decision shape.
+- Process the event stream chronologically. For equal timestamps use an
+  explicit finite `sequence` when present, then the lexicographically smaller
+  event id. Never use the caller's array position as an ordering key.
+- Invalid events, unknown kinds, non-finite numbers, and non-positive or
+  already-expired durations are ignored without mutating caller input. An
+  activation or renewal with an expiry at or before its event time is invalid.
+- Processing must be chronological and deterministic regardless of input array
+  order. Repeated calls with different `now` values must not share stale
+  state.
+
+Add focused visible tests for the fix and the important rule interactions.
+Run the visible tests and a small validation command. Keep the public exports,
+file layout, and dependency-free architecture. Stop when acceptance is met.
+
+In the final response report only:
+
+- root cause;
+- changed files;
+- validation commands and observed results;
+- remaining uncertainty.

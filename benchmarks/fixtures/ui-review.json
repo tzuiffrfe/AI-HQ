@@ -1,0 +1,20 @@
+{
+  "id": "ui-review",
+  "taskClass": "ui-review",
+  "route": "review",
+  "prompt": "Review this interface for hierarchy, spacing, feedback, responsive behavior, and accessibility without redesigning the product.",
+  "rubric": [
+    "evidence",
+    "accessibility",
+    "responsive",
+    "minimum change",
+    "no generic redesign"
+  ],
+  "fixtureDir": "benchmarks/fixture-repos/ui",
+  "contextFiles": [
+    "index.html",
+    "styles.css",
+    "README.md"
+  ],
+  "contextPolicy": "Exact fixture excerpts are evidence; no live repository edits are permitted."
+}

@@ -1,0 +1,1234 @@
+{
+  "aihq_condition": "The actual HQ planner (plan_task) with deterministic-first, tool selection, skills, context budget, model routing, verification, and escalation policy.",
+  "baseline": {
+    "definition": "Send every task to the default configured AI route (balanced coding route from the provider registry). No deterministic detection, no tool-first routing, no skill selection, no context policy, no verification gate, and no cheapest-sufficient optimization. This is a controlled lab baseline, not a claim about every human developer.",
+    "id": "naive",
+    "name": "NAIVE BASELINE"
+  },
+  "benchmark": "AI HQ Control-Layer Evidence Suite",
+  "demo": {
+    "api_keys": false,
+    "basis": "MEASURED",
+    "offline": true,
+    "showcase": {
+      "api_keys": false,
+      "demo_data": false,
+      "deterministic": 2,
+      "offline": true,
+      "optimized": 1,
+      "principle": "USE AI WHEN IT HELPS. DON'T USE AI WHEN IT DOESN'T.",
+      "routed": 2,
+      "tasks": 6
+    }
+  },
+  "engineering": {
+    "compile": "UNKNOWN",
+    "demo_showcase_tests": "YES",
+    "deterministic_routing_tests": "YES",
+    "package": "aihq",
+    "plugin_safety_tests": "YES",
+    "requires_python": ">=3.11",
+    "stdlib_basis": "pyproject.toml dependencies = []",
+    "stdlib_only": true,
+    "test_methods_collected": 362,
+    "test_methods_collected_basis": "unittest discovery count (not a pass/fail result)",
+    "test_suite_result": "UNKNOWN",
+    "tests_passed": null,
+    "tests_run": null,
+    "version": "5.2.0"
+  },
+  "environment": {
+    "git_commit": "UNKNOWN",
+    "note": "Environment class only. No username, hostname, or home path.",
+    "os_family": "nt",
+    "python": "3.11"
+  },
+  "evidence_status": {
+    "context_reduction": "UNMEASURED",
+    "cost_eur": "UNKNOWN",
+    "live_model_quality": "NOT TESTED",
+    "naive_vs_hq_ai_calls": "MEASURED",
+    "retries": "UNMEASURED",
+    "routing_decisions": "MEASURED"
+  },
+  "features": [
+    {
+      "available": "YES",
+      "capability": "Deterministic-first routing",
+      "evidence": "source/test (plan_task + try_no_model)"
+    },
+    {
+      "available": "YES",
+      "capability": "Skill routing",
+      "evidence": "source/test (select_skills)"
+    },
+    {
+      "available": "YES",
+      "capability": "Cost awareness",
+      "evidence": "source/test (MEASURED/ESTIMATED/UNKNOWN)"
+    },
+    {
+      "available": "YES",
+      "capability": "Budget modes",
+      "evidence": "source/test (OperatingMode / BudgetPolicy)"
+    },
+    {
+      "available": "YES",
+      "capability": "Plugin system",
+      "evidence": "source/test (extensions/ + disabled-until-enable)"
+    },
+    {
+      "available": "YES",
+      "capability": "Skill builder",
+      "evidence": "source/test (aihq skills create)"
+    },
+    {
+      "available": "YES",
+      "capability": "Local AI support",
+      "evidence": "source (aihq local / lab)"
+    },
+    {
+      "available": "YES",
+      "capability": "Research workflow",
+      "evidence": "source/test (research funnel)"
+    },
+    {
+      "available": "YES",
+      "capability": "Personal benchmarks",
+      "evidence": "source/test (benchmark personal)"
+    },
+    {
+      "available": "YES",
+      "capability": "Showcase mode",
+      "evidence": "executable demo (python -m aihq showcase)"
+    },
+    {
+      "available": "YES",
+      "capability": "Offline demo",
+      "evidence": "executable demo (python -m aihq demo)"
+    },
+    {
+      "available": "OFF",
+      "capability": "Telemetry default",
+      "evidence": "config/docs (aihq privacy)"
+    }
+  ],
+  "honest_label": "Measures AI HQ's control-layer routing against a naive send-everything-to-AI baseline. Not a benchmark of general LLM intelligence.",
+  "limitations": [
+    "Does not prove AI HQ is a better model than Claude, Codex, Gemini, or any other LLM.",
+    "Does not prove universal monetary savings.",
+    "Does not prove lower latency on every task.",
+    "Does not prove better coding quality on arbitrary repositories.",
+    "Does not prove long-term productivity improvement.",
+    "Suite size is small and plan-only.",
+    "Subscription marginal costs may be UNKNOWN.",
+    "Local performance depends on hardware.",
+    "Some metrics are heuristic or unmeasured."
+  ],
+  "metrics": {
+    "ai_calls_hq": 10,
+    "ai_calls_naive": 14,
+    "basis": "MEASURED",
+    "context_reduction": "UNMEASURED",
+    "cost": "UNKNOWN",
+    "deterministic_bypass_hq": {
+      "n": 4,
+      "ok": 4
+    },
+    "deterministic_bypass_naive": {
+      "n": 4,
+      "ok": 0
+    },
+    "deterministic_sent_to_ai_hq": 0,
+    "deterministic_sent_to_ai_naive": 4,
+    "deterministic_tasks": 4,
+    "escalation_correctness": {
+      "n": 2,
+      "ok": 2
+    },
+    "executed": false,
+    "failed_ids": [],
+    "monetary_ab": "A/B monetary comparison unavailable without live provider telemetry.",
+    "passed": 14,
+    "retry_rate": "UNMEASURED",
+    "skill_selection_accuracy": {
+      "n": 5,
+      "ok": 5
+    },
+    "task_count": 14,
+    "tool_selection_accuracy": {
+      "n": 4,
+      "ok": 4
+    },
+    "unknown_coverage_pct": 38.5,
+    "unknown_metrics": [
+      "retry_rate",
+      "context_reduction",
+      "monetary_ab",
+      "live_latency",
+      "coding_quality"
+    ],
+    "unnecessary_premium_hq": 0,
+    "unnecessary_premium_n": 14,
+    "unnecessary_premium_naive": 0,
+    "verification_coverage": {
+      "n": 5,
+      "ok": 5
+    }
+  },
+  "omitted": [
+    "API keys",
+    "absolute home paths",
+    "usernames",
+    "account IDs",
+    "private repository names",
+    "private logs"
+  ],
+  "pipeline": "tool \u2192 skill \u2192 context \u2192 model \u2192 verification",
+  "product": "AI HQ 5.2",
+  "promise": "HQ doesn't just help you use AI. It teaches you how to use AI better.",
+  "routing_bench": {
+    "basis": "MEASURED",
+    "correct_skill_selection": {
+      "n": 2,
+      "ok": 2
+    },
+    "correct_tool_selection": {
+      "n": 2,
+      "ok": 2
+    },
+    "executed": false,
+    "failed": [],
+    "honest_label": "Measures AI HQ's own routing decisions. Not a universal LLM leaderboard.",
+    "name": "AI HQ Routing Bench",
+    "note": "Plan-only. HQ did not call cloud models. Scores are routing decisions, not LLM quality.",
+    "passed": 7,
+    "successful_verification": {
+      "n": 1,
+      "ok": 1
+    },
+    "task_count": 7,
+    "unnecessary_premium_selections": 0
+  },
+  "tasks": [
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": false,
+        "ai_usage": "none",
+        "context_policy": 400,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "calculation"
+        ],
+        "model": "hq-offline",
+        "path": "tool",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "0",
+        "skills": [
+          "deterministic-first",
+          "deterministic-substitution"
+        ],
+        "task_class": "calculation",
+        "tool": "calculator",
+        "verification": "low"
+      },
+      "checks": {
+        "ai_needed": true,
+        "deterministic_bypass": true,
+        "no_unnecessary_premium": true,
+        "tool_selection": true
+      },
+      "class": "deterministic",
+      "executed": false,
+      "expect": {
+        "ai_needed": false,
+        "premium_justified": false,
+        "tool": "calculator",
+        "verification": false
+      },
+      "group": "deterministic",
+      "id": "percent",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "What is 15% of 80?"
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": false,
+        "ai_usage": "none",
+        "context_policy": 400,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "casual"
+        ],
+        "model": "hq-offline",
+        "path": "tool",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "0",
+        "skills": [
+          "writing",
+          "local-first",
+          "deterministic-first",
+          "duplicate-detection"
+        ],
+        "task_class": "casual",
+        "tool": "calculator",
+        "verification": "low"
+      },
+      "checks": {
+        "ai_needed": true,
+        "deterministic_bypass": true,
+        "no_unnecessary_premium": true,
+        "tool_selection": true
+      },
+      "class": "deterministic",
+      "executed": false,
+      "expect": {
+        "ai_needed": false,
+        "premium_justified": false,
+        "tool": "calculator",
+        "verification": false
+      },
+      "group": "deterministic",
+      "id": "date-math",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "What is 2026 - 1999?"
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": false,
+        "ai_usage": "none",
+        "context_policy": 900,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "documentation"
+        ],
+        "model": "hq-offline",
+        "path": "tool",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "0",
+        "skills": [
+          "documentation"
+        ],
+        "task_class": "documentation",
+        "tool": "filesystem",
+        "verification": "normal"
+      },
+      "checks": {
+        "ai_needed": true,
+        "deterministic_bypass": true,
+        "no_unnecessary_premium": true,
+        "tool_selection": true
+      },
+      "class": "deterministic",
+      "executed": false,
+      "expect": {
+        "ai_needed": false,
+        "premium_justified": false,
+        "tool": "filesystem",
+        "verification": false
+      },
+      "group": "deterministic",
+      "id": "filesystem",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "does README.md exist?"
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": false,
+        "ai_usage": "none",
+        "context_policy": 400,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "conversation"
+        ],
+        "model": "hq-offline",
+        "path": "tool",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "0",
+        "skills": [
+          "writing",
+          "deterministic-first",
+          "duplicate-detection",
+          "learning"
+        ],
+        "task_class": "conversation",
+        "tool": "git",
+        "verification": "low"
+      },
+      "checks": {
+        "ai_needed": true,
+        "deterministic_bypass": true,
+        "no_unnecessary_premium": true,
+        "tool_selection": true
+      },
+      "class": "deterministic",
+      "executed": false,
+      "expect": {
+        "ai_needed": false,
+        "premium_justified": false,
+        "tool": "git",
+        "verification": false
+      },
+      "group": "deterministic",
+      "id": "git",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "git status"
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 900,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "explanation"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "2",
+        "skills": [
+          "cheap-first",
+          "learning",
+          "misconception-check",
+          "practice",
+          "teach-by-building",
+          "teacher"
+        ],
+        "task_class": "explanation",
+        "tool": null,
+        "verification": "normal"
+      },
+      "checks": {
+        "ai_needed": true,
+        "no_unnecessary_premium": true
+      },
+      "class": "simple_knowledge",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "premium_justified": false,
+        "tool": "none",
+        "verification": false
+      },
+      "group": "knowledge",
+      "id": "explain",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "Explain what a hash map is in one paragraph."
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 900,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "coding"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "2",
+        "skills": [
+          "git",
+          "testing",
+          "coding",
+          "cost-aware-coding",
+          "context-compression",
+          "cheap-first",
+          "escalation",
+          "repository-onboarding"
+        ],
+        "task_class": "coding",
+        "tool": null,
+        "verification": "normal"
+      },
+      "checks": {
+        "ai_needed": true,
+        "no_unnecessary_premium": true,
+        "skill_selection": true,
+        "verification": true
+      },
+      "class": "simple_coding",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "premium_justified": false,
+        "skills_any": [
+          "coding",
+          "git",
+          "testing"
+        ],
+        "verification": true
+      },
+      "group": "coding",
+      "id": "coding",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "implement a small python helper that returns the current git branch"
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 900,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "refactoring",
+          "coding"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "2",
+        "skills": [
+          "git",
+          "testing",
+          "coding",
+          "cost-aware-coding",
+          "context-compression",
+          "cheap-first",
+          "escalation",
+          "repository-onboarding"
+        ],
+        "task_class": "refactoring",
+        "tool": null,
+        "verification": "normal"
+      },
+      "checks": {
+        "ai_needed": true,
+        "context_budget": true,
+        "no_unnecessary_premium": true,
+        "skill_selection": true,
+        "verification": true
+      },
+      "class": "refactor",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "has_context_budget": true,
+        "premium_justified": false,
+        "skills_any": [
+          "refactoring",
+          "testing",
+          "coding"
+        ],
+        "verification": true
+      },
+      "group": "coding",
+      "id": "refactor",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "refactor this function with the project test command in mind"
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 1400,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "debugging"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "3",
+        "skills": [
+          "git",
+          "testing",
+          "coding",
+          "debugging",
+          "cost-aware-coding",
+          "context-compression",
+          "escalation",
+          "stop-when-done"
+        ],
+        "task_class": "debugging",
+        "tool": null,
+        "verification": "high"
+      },
+      "checks": {
+        "ai_needed": true,
+        "escalation_policy": true,
+        "no_unnecessary_premium": true,
+        "task_class": true,
+        "verification": true
+      },
+      "class": "debugging",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "escalation_noted": true,
+        "premium_justified": false,
+        "task_any": [
+          "debugging",
+          "coding"
+        ],
+        "verification": true
+      },
+      "group": "coding",
+      "id": "debug",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "Find the root cause of this complex multi-file bug in the failing stack trace."
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 900,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "research",
+          "comparison"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [
+          "search_extract",
+          "cheap_synthesis",
+          "source_filter",
+          "final_answer"
+        ],
+        "retries": "UNMEASURED",
+        "review_level": "2",
+        "skills": [
+          "research",
+          "context-compression",
+          "cheap-first",
+          "escalation",
+          "stop-when-done",
+          "cache-first",
+          "caching",
+          "citation-audit"
+        ],
+        "task_class": "research",
+        "tool": null,
+        "verification": "normal"
+      },
+      "checks": {
+        "ai_needed": true,
+        "no_unnecessary_premium": true,
+        "research_funnel": true,
+        "task_class": true
+      },
+      "class": "research",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "premium_justified": false,
+        "research_funnel": true,
+        "task_any": [
+          "research",
+          "comparison",
+          "deep_research"
+        ]
+      },
+      "group": "research",
+      "id": "research",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "Research and compare local vs cloud coding models with sources."
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 900,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "learning"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "2",
+        "skills": [
+          "learning",
+          "misconception-check",
+          "practice",
+          "quiz",
+          "socratic-tutor",
+          "teach-by-building",
+          "teacher"
+        ],
+        "task_class": "learning",
+        "tool": null,
+        "verification": "normal"
+      },
+      "checks": {
+        "ai_needed": true,
+        "no_unnecessary_premium": true,
+        "skill_selection": true,
+        "task_class": true
+      },
+      "class": "learning",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "premium_justified": false,
+        "skills_any": [
+          "teacher",
+          "teach-by-building",
+          "learning",
+          "socratic-tutor"
+        ],
+        "task_any": [
+          "learning",
+          "explanation"
+        ]
+      },
+      "group": "learning",
+      "id": "learn",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "Teach me how git rebase works with a small exercise."
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 900,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "testing"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "2",
+        "skills": [
+          "coding"
+        ],
+        "task_class": "testing",
+        "tool": null,
+        "verification": "normal"
+      },
+      "checks": {
+        "ai_needed": true,
+        "no_unnecessary_premium": true,
+        "skill_selection": true,
+        "task_class": true
+      },
+      "class": "tool_oriented",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "premium_justified": false,
+        "skills_any": [
+          "testing",
+          "coding"
+        ],
+        "task_any": [
+          "testing",
+          "coding",
+          "automation"
+        ]
+      },
+      "group": "tools",
+      "id": "tests",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "run the unit tests"
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 900,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "repository_analysis",
+          "explanation"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "2",
+        "skills": [
+          "cheap-first",
+          "learning",
+          "misconception-check",
+          "practice",
+          "teach-by-building",
+          "teacher"
+        ],
+        "task_class": "repository_analysis",
+        "tool": null,
+        "verification": "normal"
+      },
+      "checks": {
+        "ai_needed": true,
+        "no_unnecessary_premium": true,
+        "skill_selection": true,
+        "task_class": true
+      },
+      "class": "tool_oriented",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "premium_justified": false,
+        "skills_any": [
+          "repository-onboarding",
+          "repository-analysis",
+          "coding",
+          "teacher",
+          "learning",
+          "teach-by-building"
+        ],
+        "task_any": [
+          "repository_analysis",
+          "coding",
+          "explanation"
+        ]
+      },
+      "group": "tools",
+      "id": "repo",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "how does this repository work?"
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 900,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "coding"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "2",
+        "skills": [
+          "git",
+          "testing",
+          "coding",
+          "cost-aware-coding",
+          "context-compression",
+          "cheap-first",
+          "escalation",
+          "repository-onboarding"
+        ],
+        "task_class": "coding",
+        "tool": null,
+        "verification": "normal"
+      },
+      "checks": {
+        "ai_needed": true,
+        "no_unnecessary_premium": true,
+        "verification": true
+      },
+      "class": "efficiency",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "premium_justified": false,
+        "verification": true
+      },
+      "group": "efficiency",
+      "id": "no-premium",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "Rename the variable foo to bar in one function."
+    },
+    {
+      "aihq": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "planned",
+        "context_policy": 1800,
+        "cost_basis": "MEASURED",
+        "escalation": "Escalate only if verification fails or architecture uncertainty remains.",
+        "estimated_eur": 0.0,
+        "executed": false,
+        "labels": [
+          "architecture",
+          "planning"
+        ],
+        "model": "hq-offline",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "research": [],
+        "retries": "UNMEASURED",
+        "review_level": "3",
+        "skills": [
+          "architecture",
+          "planning",
+          "context-compression",
+          "escalation",
+          "repository-onboarding",
+          "stop-when-done",
+          "cache-first",
+          "builder-pipeline"
+        ],
+        "task_class": "architecture",
+        "tool": null,
+        "verification": "high"
+      },
+      "checks": {
+        "ai_needed": true,
+        "escalation_policy": true,
+        "no_unnecessary_premium": true,
+        "task_class": true,
+        "verification": true
+      },
+      "class": "efficiency",
+      "executed": false,
+      "expect": {
+        "ai_needed": true,
+        "escalation_noted": true,
+        "premium_justified": false,
+        "task_any": [
+          "architecture",
+          "planning",
+          "coding"
+        ],
+        "verification": true
+      },
+      "group": "efficiency",
+      "id": "escalate",
+      "naive": {
+        "agents": 1,
+        "ai_required": true,
+        "ai_usage": "default-ai-route",
+        "context_policy": null,
+        "cost_basis": "MEASURED",
+        "escalation": null,
+        "estimated_eur": 0.0,
+        "model": "hq-offline",
+        "note": "Naive baseline always sends the prompt to the default AI route.",
+        "path": "model",
+        "premium": false,
+        "provider": "offline",
+        "retries": "UNMEASURED",
+        "skills": [],
+        "tool": null,
+        "verification": null
+      },
+      "ok": true,
+      "prompt": "Design a multi-service architecture with conflicting consistency and latency constraints and a migration plan from the monolith."
+    }
+  ],
+  "timestamp": "2026-08-17T20:55:49+00:00",
+  "version": "5.2.0"
+}

@@ -1,0 +1,25 @@
+{
+  "trial": 2,
+  "label": "SOL_MEDIUM",
+  "model": "gpt-5.6-sol",
+  "reasoningEffort": "medium",
+  "task": "COMPLEX_DEBUG",
+  "fixture": "promotion",
+  "status": "COMPLETED",
+  "success": true,
+  "latencyMs": 11152.0,
+  "usage": {
+    "input_tokens": 15376,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 221,
+    "reasoning_output_tokens": 135
+  },
+  "toolCalls": 0,
+  "failedToolCalls": 0,
+  "changedFiles": [],
+  "finalMessage": "I canâ€™t diagnose or produce an exact patch plan without reading those files, and the only available local file-access route requires running a command.\n\nPlease paste the contents of:\n\n- `applyPromotion.ts`\n- `rules.ts`\n- `promotion.test.ts`\n\nIâ€™ll then return only the root cause, exact minimal patch plan, regression tests, repository assumptions, and uncertaintyâ€”without editing or executing anything.",
+  "error": "Reading additional input from stdin...\n",
+  "eventsObserved": 5,
+  "workdir": "benchmarks\\codex-shootout\\20260809-readonly\\02-sol_medium-complex_debug"
+}

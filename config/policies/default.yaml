@@ -1,0 +1,20 @@
+version: "5.0"
+policies:
+  - id: deterministic_simple
+    when:
+      task.simple: true
+    prefer: local
+    reason: Simple tasks stay on local/deterministic paths.
+    effect: Prefer offline unless the user overrode the provider.
+  - id: budget_guard
+    when:
+      budget.remaining_ratio_lt: 0.2
+    prefer: local
+    reason: Less than 20% of a configured budget remains.
+    effect: Premium model avoided.
+  - id: architecture_quality
+    when:
+      task.type: architecture
+    prefer: premium_reasoning
+    reason: Architecture work may justify a stronger model.
+    effect: Do not force a cheaper route solely because budget mode is AUTO.

@@ -1,0 +1,48 @@
+schema: local-context-packs-1
+packs:
+  CODING_PACK:
+    include:
+      - current_file
+      - imports
+      - dependent_signatures
+      - relevant_tests
+      - error_output
+    exclude:
+      - unrelated_modules
+      - duplicate_logs
+      - stale_history
+    max_chars: 12000
+  REASONING_PACK:
+    include:
+      - architecture_summary
+      - constraints
+      - decision_criteria
+    exclude:
+      - full_file_bodies
+    max_chars: 8000
+  AGENT_PACK:
+    include:
+      - task
+      - tool_index
+      - recent_actions
+      - project_summary
+    exclude:
+      - full_repo
+    max_chars: 10000
+  SUMMARY_PACK:
+    include:
+      - source_text
+      - audience
+    exclude:
+      - code_unless_cited
+    max_chars: 6000
+  PROJECT_PACK:
+    include:
+      - architecture_summary
+      - important_files
+      - test_commands
+      - current_branch
+      - known_bugs
+    exclude:
+      - vendor_docs
+    max_chars: 8000

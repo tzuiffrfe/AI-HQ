@@ -1,0 +1,23 @@
+name: Documentation
+description: README, docs, onboarding, or launch assets
+title: "[docs] "
+labels: ["documentation"]
+body:
+  - type: textarea
+    id: gap
+    attributes:
+      label: What is unclear or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: audience
+    attributes:
+      label: Who is the reader?
+  - type: checkboxes
+    id: verify
+    attributes:
+      label: Claims
+      options:
+        - label: All commands were run or marked as not tested
+        - label: No fake benchmarks or savings
+        - label: No private paths or secrets in examples

@@ -1,0 +1,43 @@
+schema: local-quality-workflows-1
+limits:
+  max_steps: 12
+  max_repairs: 3
+  max_tokens: 12000
+  max_time_s: 300
+workflows:
+  instant:
+    level: 0
+    steps: [deterministic, cache]
+  fast:
+    level: 1
+    steps: [muse_direct]
+    models: [muse]
+  assisted:
+    level: 2
+    steps: [muse_prepare, qwen_solve]
+    models: [muse, qwen]
+  deep:
+    level: 3
+    steps: [retrieve, muse_prepare, qwen_solve, verify, repair]
+    models: [muse, qwen]
+  maximum:
+    level: 4
+    steps: [retrieve, muse_prepare, qwen_plan, qwen_solve, verify, muse_critique, repair, verify]
+    models: [muse, qwen]
+task_defaults:
+  casual: fast
+  conversation: fast
+  summarization: fast
+  classification: fast
+  coding: deep
+  debugging: deep
+  architecture: maximum
+  planning: assisted
+  research: assisted
+  agentic_execution: maximum
+difficulty_map:
+  trivial: instant
+  easy: fast
+  medium: assisted
+  hard: deep
+  very_hard: maximum

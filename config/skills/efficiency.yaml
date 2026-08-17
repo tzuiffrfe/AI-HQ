@@ -1,0 +1,237 @@
+version: "4.5"
+skills:
+  - id: cost-aware-coding
+    purpose: Sufficient-quality coding with cheap-first escalation
+    when_to_use:
+      - coding
+      - debugging
+    strategy:
+      default_model: efficient
+      escalation_model: premium
+    rules:
+      - reuse_context
+      - avoid_duplicate_reads
+      - test_before_retry
+      - escalate_only_when_needed
+    prompt_policy: Start with the cheapest capable coding model. Escalate only if tests fail or architecture uncertainty remains.
+    validation: named check then escalate
+    fallback: offline sketch of the failing path
+    cost_profile: cheap_to_strong
+  - id: context-compression
+    purpose: Send only relevant context
+    when_to_use:
+      - coding
+      - debugging
+      - architecture
+      - research
+      - document_analysis
+    prompt_policy: Identify relevant files, drop noise, keep critical details. Do not paste unrelated trees.
+    validation: context mentions only needed paths
+    fallback: ask which files matter
+    cost_profile: cheap
+  - id: prompt-optimization
+    purpose: Compress long instructions without losing intent
+    when_to_use:
+      - coding
+      - planning
+      - writing
+    trigger_tokens:
+      - rewrite this prompt
+      - compress this prompt
+    prompt_policy: Convert long instructions into a concise task spec. Preserve constraints and acceptance checks.
+    validation: intent preserved
+    fallback: keep the original request
+    cost_profile: cheap
+  - id: cost-optimization
+    purpose: Minimize unnecessary model spend
+    when_to_use:
+      - coding
+      - research
+      - planning
+      - summarization
+    prompt_policy: Prefer local tools, cache, and cheap first passes. Do not escalate for formatting or lookup.
+    validation: route explanation names the cheaper alternative
+    fallback: local or offline
+    cost_profile: cheap
+  - id: local-first
+    purpose: Prefer local or offline inference when it is enough
+    when_to_use:
+      - classification
+      - summarization
+      - extraction
+      - translation
+      - casual
+    trigger_tokens:
+      - offline
+      - local model
+      - no cloud
+    prompt_policy: Use local or deterministic paths. Do not claim local models beat cloud models.
+    validation: no paid call unless quality is critical
+    fallback: hq-offline
+    cost_profile: local
+  - id: code-review
+    purpose: Review diffs against tests and risk, not taste
+    when_to_use:
+      - coding
+    trigger_tokens:
+      - review this
+      - code review
+    prompt_policy: Name defects with file and failure mode. Do not rewrite working code for style.
+    validation: findings with severity
+    fallback: checklist of review questions
+    cost_profile: cheap_to_strong
+  - id: learning
+    purpose: Explain a mechanism so the user can reuse it
+    when_to_use:
+      - conversation
+      - planning
+    trigger_tokens:
+      - explain
+      - teach me
+      - how does
+    prompt_policy: Explain the mechanism, then one check the user can run. No filler syllabus.
+    validation: mechanism plus check
+    fallback: point at the relevant function
+    cost_profile: cheap
+  - id: brainstorming
+    purpose: Distinct options with a cheap next test
+    when_to_use:
+      - brainstorm
+      - creative
+    prompt_policy: Give distinct options and the cheapest test that would kill the weak ones.
+    validation: options plus kill-test
+    fallback: three labeled options
+    cost_profile: cheap
+  - id: document-analysis
+    purpose: Extract claims from supplied text without inventing sources
+    when_to_use:
+      - summarization
+      - extraction
+      - research
+    trigger_tokens:
+      - this document
+      - this pdf
+      - this spec
+    prompt_policy: Quote or paraphrase only what is in the supplied text. Mark gaps.
+    validation: no invented citations
+    fallback: ask for the document excerpt
+    cost_profile: cheap
+  - id: screenshot-analysis
+    purpose: Describe only what a vision-capable local or cloud path can see
+    when_to_use:
+      - data_analysis
+    trigger_tokens:
+      - screenshot
+      - image
+      - photo of
+    prompt_policy: If no vision backend is available, say so. Do not invent pixels.
+    validation: honest vision availability
+    fallback: request a text description
+    cost_profile: local
+  - id: hardware-electronics
+    purpose: Conservative hardware reasoning with stated assumptions
+    when_to_use:
+      - planning
+      - architecture
+    trigger_tokens:
+      - pcb
+      - microcontroller
+      - gpio
+      - schematic
+    prompt_policy: State assumptions. Do not invent part numbers or voltages.
+    validation: assumptions listed
+    fallback: ask for the datasheet excerpt
+    cost_profile: cheap_to_strong
+  - id: game-development
+    purpose: Gameplay and engine changes with the smallest playable delta
+    when_to_use:
+      - coding
+      - architecture
+    trigger_tokens:
+      - godot
+      - gameplay
+      - game feel
+    prompt_policy: Change the playable loop first. Do not rewrite the engine.
+    validation: playable delta named
+    fallback: isolate the loop
+    cost_profile: cheap_to_strong
+  - id: security-review
+    purpose: Auth, injection, and secret-handling review
+    when_to_use:
+      - coding
+      - architecture
+    trigger_tokens:
+      - security review
+      - rls
+      - injection
+    prompt_policy: Check trust boundaries, secrets, and authorization. Do not provide exploit steps.
+    validation: findings with severity
+    fallback: checklist of trust boundaries
+    cost_profile: strong
+  - id: dependency-review
+    purpose: Dependency and lockfile risk without invented CVEs
+    when_to_use:
+      - coding
+      - planning
+    trigger_tokens:
+      - lockfile
+      - cve
+      - dependency
+    prompt_policy: Use the lockfile and known catalog. Do not invent CVE ids.
+    validation: named packages only
+    fallback: list lockfiles to inspect
+    cost_profile: cheap
+  - id: repository-onboarding
+    purpose: Map an existing repo before changing it
+    when_to_use:
+      - planning
+      - architecture
+      - coding
+    trigger_tokens:
+      - onboard
+      - how is this repo structured
+      - where do I start
+    prompt_policy: Identify source of truth, commands, and invariants. Do not propose a rewrite.
+    validation: map plus next command
+    fallback: list root manifests
+    cost_profile: cheap
+  - id: deep-research
+    purpose: Funnel cheap extraction into premium synthesis only when needed
+    when_to_use:
+      - deep_research
+      - research
+    prompt_policy: Extract cheaply, filter sources, then spend premium reasoning on conflicts and conclusions only.
+    validation: sources dated or marked unverified
+    fallback: first-principles marked unverified
+    cost_profile: free_to_strong
+  - id: model-escalation
+    purpose: Cheap then Terra then Sol, never a jump unless justified
+    when_to_use:
+      - coding
+      - debugging
+      - architecture
+    prompt_policy: Escalate Luna to Terra to Sol only after a cheaper pass fails a named check.
+    validation: escalation reason recorded
+    fallback: stay on the current model
+    cost_profile: cheap_to_strong
+  - id: retry-intelligence
+    purpose: Change strategy after failure instead of repeating the request
+    when_to_use:
+      - coding
+      - debugging
+      - agentic_execution
+    prompt_policy: Diagnose why it failed. Change model, context, or approach. Do not resend the same prompt.
+    validation: different retry payload
+    fallback: stop and report the failure
+    cost_profile: cheap
+  - id: duplicate-detection
+    purpose: Reuse a prior answer when the user repeats the same task
+    when_to_use:
+      - casual
+      - conversation
+      - coding
+      - summarization
+    prompt_policy: If this is essentially the same request, reuse cache or the last answer instead of a new paid call.
+    validation: cache or transform path
+    fallback: ask what changed
+    cost_profile: none

@@ -1,0 +1,20 @@
+{
+  "id": "typescript-bug",
+  "taskClass": "narrow-typescript-bug",
+  "route": "build",
+  "prompt": "Fix the narrow TypeScript bug in the promotion guard, preserve the minimum diff, and add the smallest regression test.",
+  "rubric": [
+    "correct guard",
+    "strict types",
+    "minimum diff",
+    "regression test",
+    "targeted validation"
+  ],
+  "fixtureDir": "benchmarks/fixture-repos/promotion",
+  "contextFiles": [
+    "src/promotion/applyPromotion.ts",
+    "src/promotion/rules.ts",
+    "tests/promotion.test.ts"
+  ],
+  "contextPolicy": "Exact fixture excerpts are evidence; no live repository edits are permitted."
+}

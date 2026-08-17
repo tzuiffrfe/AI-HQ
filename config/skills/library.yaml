@@ -1,0 +1,129 @@
+version: "5.0"
+skills:
+  - id: repository-onboarding
+    purpose: Build a local project profile before asking a model
+    when_to_use:
+      - repository_analysis
+      - coding
+      - architecture
+      - documentation
+    trigger_tokens:
+      - onboard
+      - how does this repository
+      - teach me this project
+    prompt_policy: Use the cached project profile, AGENTS.md, and git status. Do not rediscover the stack from scratch.
+    validation: language and test command named from local files
+    fallback: list top-level files
+    cost_profile: none
+    context_policy: project_profile
+    model_preference: offline
+  - id: cheap-first
+    purpose: First pass on the weakest sufficient model
+    when_to_use:
+      - coding
+      - summarization
+      - extraction
+      - explanation
+      - research
+    prompt_policy: Do the cheap pass first. Escalate only on a failed gate.
+    validation: named quality gate
+    fallback: offline sketch
+    cost_profile: cheap
+    cost_strategy: cheapest_sufficient
+  - id: escalation
+    purpose: Escalate only after verification fails
+    when_to_use:
+      - coding
+      - debugging
+      - architecture
+      - research
+      - security
+    prompt_policy: Do not upgrade the model because the task feels important. Upgrade when a check fails.
+    validation: failing check named
+    fallback: stay on current route
+    cost_profile: cheap_to_strong
+  - id: teacher
+    purpose: Explain, then give a tiny task
+    when_to_use:
+      - learning
+      - explanation
+    trigger_tokens:
+      - teach me
+      - quiz me
+      - explain like
+    prompt_policy: Explain the relevant slice, show one example, give one exercise. Do not dump the whole project.
+    validation: exercise present
+    fallback: short explanation
+    cost_profile: cheap
+  - id: electronics-reasoning
+    purpose: Hardware and circuit reasoning with safety caveats
+    when_to_use:
+      - hardware
+      - electronics
+      - robotics
+    trigger_tokens:
+      - circuit
+      - pcb
+      - firmware
+      - datasheet
+    prompt_policy: Separate calculation, datasheet facts, and guesses. Flag safety-critical current/voltage claims as unverified without a source.
+    validation: assumptions listed
+    fallback: first-principles sketch marked unverified
+    cost_profile: strong
+  - id: game-design
+    purpose: Gameplay architecture without production-scope creep
+    when_to_use:
+      - game_development
+      - creative
+      - brainstorm
+    trigger_tokens:
+      - godot
+      - gameplay
+    prompt_policy: Keep domain rules out of presentation. Prefer the existing engine and repo conventions.
+    validation: one next playable step
+    fallback: greybox plan
+    cost_profile: cheap_to_strong
+  - id: security-review
+    purpose: Authorization and secret-handling review
+    when_to_use:
+      - security
+      - coding
+    trigger_tokens:
+      - security review
+      - rls
+    prompt_policy: Look for trust-boundary mistakes. Do not invent exploits. Prefer local static review before a premium model.
+    validation: concrete finding or clean bill with residual risk
+    fallback: checklist
+    cost_profile: strong
+  - id: code-review
+    purpose: Diff-sized review, not a rewrite
+    when_to_use:
+      - coding
+      - refactoring
+      - testing
+    prompt_policy: Review the changed path. Do not restyle unrelated files.
+    validation: findings tied to files
+    fallback: list questions
+    cost_profile: cheap
+  - id: source-verification
+    purpose: Citation and source-quality checks
+    when_to_use:
+      - research
+      - deep_research
+      - comparison
+      - synthesis
+    prompt_policy: Track claim, source, date, confidence. Flag unsupported claims.
+    validation: unverified marker when live sources are missing
+    fallback: first-principles marked unverified
+    cost_profile: cheap
+  - id: duplicate-detection
+    purpose: Reuse a previous result instead of a new call
+    when_to_use:
+      - all
+    trigger_tokens:
+      - again
+      - same as last
+    prompt_policy: If overlap with the last task is high, reuse cache or the last answer.
+    validation: overlap noted
+    fallback: proceed
+    cost_profile: none

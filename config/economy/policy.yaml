@@ -1,0 +1,100 @@
+operating_modes:
+  ultra_free:
+    paid: false
+    judge_paid: false
+    communicator_paid: false
+    escalate: false
+    cache: aggressive
+  free:
+    paid: false
+    escalate: false
+    cache: aggressive
+  smart:
+    paid: justified
+    escalate: on_failure
+    cache: on
+  balanced:
+    paid: justified
+    escalate: on_failure
+    cache: on
+  local:
+    paid: false
+    escalate: false
+    cache: on
+    cloud: false
+  cheap:
+    paid: false
+    escalate: false
+    cache: aggressive
+  fast:
+    paid: false
+    escalate: false
+    cache: on
+    prefer_latency: FAST
+  free_max:
+    paid: false
+    escalate: false
+    cache: aggressive
+    cloud: false
+    quality_amplification: true
+  private:
+    paid: false
+    escalate: false
+    cache: on
+    cloud: false
+  quality:
+    paid: yes
+    escalate: when_useful
+    cache: on
+  max_quality:
+    paid: yes
+    escalate: yes
+    cache: on
+    multipass: true
+  best:
+    paid: justified
+    escalate: on_failure
+    cache: on
+    prefer: quality_per_second
+
+ttl_seconds:
+  static_explanation: 1209600
+  coding_architecture: 259200
+  project_state: 3600
+  news_prices: 300
+  research: 86400
+  default: 86400
+
+no_cache_tokens:
+  - latest
+  - today
+  - current price
+  - news
+  - score
+  - transfer
+  - right now
+
+cascade:
+  - none
+  - cache
+  - deterministic
+  - local
+  - free
+  - cheap
+  - strong
+  - frontier
+
+limits:
+  max_rewrites: 1
+  max_provider_retries: 1
+  max_tool_calls: 8
+  max_tokens: 8000
+
+budgets:
+  daily_eur: null
+  weekly_eur: null
+  monthly_eur: null
+  per_task_eur: null
+
+paid_spillover: false
+policy_version: "4.4"
